@@ -1,0 +1,12 @@
+/* Shared preview navigation. Original site styles remain untouched. */
+#demo-switcher, #demo-switcher * {box-sizing:border-box}
+#demo-switcher {position:sticky;top:0;z-index:1000;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin:0;padding:5px 8px;background:#202023;color:#fff;border-bottom:1px solid #56565b;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#demo-switcher ul {display:flex;align-items:center;gap:5px;list-style:none;padding:0;margin:0}
+#demo-switcher li {display:block;padding:0;margin:0}
+#demo-switcher a {display:grid;place-items:center;min-width:44px;min-height:42px;padding:0 4px;border:1px solid #68686d;border-radius:7px;background:#303034;color:#fff;text-decoration:none;font:700 15px/1 system-ui,sans-serif;letter-spacing:0}
+#demo-switcher a:hover {background:#4a4a50}
+#demo-switcher a[aria-current=page] {background:#fff;color:#202023;border-color:#fff}
+#demo-switcher a:focus-visible {outline:2px solid #ffbc95;outline-offset:2px}
+#demo-switcher .demo-label {color:#fff;white-space:nowrap;font:600 14px/1.2 system-ui,sans-serif}
+html {scroll-padding-top:56px}
+@media(max-width:330px){#demo-switcher{gap:8px}#demo-switcher .demo-label{font-size:13px}}

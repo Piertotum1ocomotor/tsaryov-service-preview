@@ -1,0 +1,29 @@
+.hero-photo {
+  height: auto;
+  aspect-ratio: 50 / 33;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+
+.about-photo img,
+.service-card > img,
+.warranty-photo img {
+  filter: grayscale(1);
+}
+
+@media (min-width: 781px) {
+  .hero-photo { top: 14%; }
+  .warranty-copy { width: 60%; max-width: min(24rem, 26vw); }
+}
+
+@media (max-width: 780px) {
+  .hero-photo { aspect-ratio: 1.85; }
+  .warranty-photo { aspect-ratio: 1.85; }
+}
