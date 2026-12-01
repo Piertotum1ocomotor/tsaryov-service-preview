@@ -8,11 +8,34 @@
   const scenes = [
     ['Диагностика', 'и ремонт авто', 'Два филиала в Самаре', 'Записаться', '#branches', 'Все услуги', '#works'],
     ['Техническое', 'обслуживание', 'По регламенту автомобиля', 'Записаться на ТО', '#branches', 'Что входит', '#maintenance'],
-    ['Запчасти', 'для автомобиля', 'Подбор по VIN', 'Телефоны запчастей', '#branches', 'Как подобрать', '#parts'],
+    ['Запчасти', 'для авто', 'Подбор по VIN', 'Телефоны запчастей', '#branches', 'Как подобрать', '#parts'],
   ];
-  control.hidden = false;
-  const sceneButtons = [...control.querySelectorAll('button')];
-  sceneButtons.forEach((button, n) => button.addEventListener('click', () => {
+  const copy = hero.querySelector('.hero-copy');
+  let activeLayer = hero.querySelector('.hero-bg');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const images = ['hero.webp', 'maintenance.webp', 'parts.webp'];
+  const cached = new Map();
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  let current = 0;
+  let requested = 0;
+  let running = false;
+
+  function preload(index) {
+    if (cached.has(index)) return cached.get(index);
+    const img = new Image();
+    const ready = new Promise(resolve => {
+      img.onload = () => {
+        if (typeof img.decode !== 'function') { resolve(true); return; }
+        img.decode().then(() => resolve(true), () => resolve(true));
+      };
+      img.onerror = () => { cached.delete(index); resolve(false); };
+      img.src = new URL('../variant-3/assets/' + images[index], document.baseURI).href;
+    });
+    cached.set(index, ready);
+    return ready;
+  }
+
+  function applyScene(n) {
     const [first, second, kicker, action, href, extra, extraHref] = scenes[n];
     hero.dataset.scene = n;
     heading.replaceChildren(first, document.createElement('br'), second);
@@ -22,7 +45,69 @@
     secondaryButton.textContent = extra;
     secondaryButton.href = extraHref;
     sceneButtons.forEach((item, i) => item.setAttribute('aria-pressed', String(n === i)));
-  }));
+    current = n;
+  }
+
+  async function showRequested() {
+    if (running) return;
+    running = true;
+    try {
+      while (requested !== current) {
+        const n = requested;
+        const ready = await Promise.race([preload(n), delay(2500).then(() => false)]);
+        if (requested !== n) continue;
+        if (reduced.matches) {
+          if (ready) activeLayer.dataset.bgScene = n;
+          applyScene(n);
+          continue;
+        }
+
+        const next = ready ? document.createElement('div') : null;
+        if (next) {
+          next.className = 'hero-bg incoming';
+          next.dataset.bgScene = n;
+          next.setAttribute('aria-hidden', 'true');
+          activeLayer.after(next);
+          // Establish opacity 0 before triggering the transition.
+          next.getBoundingClientRect();
+          next.classList.add('is-visible');
+        }
+        copy.classList.add('is-out');
+        await delay(125);
+        applyScene(n);
+        copy.classList.remove('is-out');
+        await delay(next ? 415 : 230);
+        if (next) {
+          activeLayer.remove();
+          next.classList.remove('incoming', 'is-visible');
+          activeLayer = next;
+        }
+      }
+    } finally {
+      running = false;
+    }
+  }
+
+  control.hidden = false;
+  const sceneButtons = [...control.querySelectorAll('button')];
+  sceneButtons.forEach((button, n) => {
+    button.addEventListener('click', () => {
+      requested = n;
+      void showRequested();
+    });
+    button.addEventListener('keydown', event => {
+      let next = n;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (n + 1) % scenes.length;
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (n + scenes.length - 1) % scenes.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = scenes.length - 1;
+      else return;
+      event.preventDefault();
+      sceneButtons[next].focus();
+      sceneButtons[next].click();
+    });
+  });
+  window.addEventListener('load', () => images.forEach((_, i) => { void preload(i); }), { once: true });
 
   const bar = document.querySelector('.filters');
   const filters = [...bar.querySelectorAll('button')];
