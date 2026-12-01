@@ -11,6 +11,12 @@
   <script src="services.js" defer></script>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../preview-switcher.css">
+  <style>
+    .services-inner { min-height: clamp(27rem, calc(48vw - 4rem), 42rem); }
+    @media (max-width: 760px) {
+      .services-inner { min-height: 0; padding-bottom: 2.5rem; }
+    }
+  </style>
 </head>
 <body id="top">
   <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/" aria-label="Вариант 2" aria-current="page">2</a></li><li><a href="../variant-3/" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/" aria-label="Вариант 4">4</a></li></ul></nav>
