@@ -5,9 +5,9 @@
 .v1-hotspot--hood { top:34%; left:77%; }
 .v1-hotspot--wheel { top:75%; left:51%; }
 .v1-hotspot button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; pointer-events:auto; transform:translate(-50%,-50%); }
-.v1-hotspot button span { display:grid; place-items:center; width:29px; height:29px; border:1px solid #fff; border-radius:50%; background:var(--red); color:white; font:700 19px/1 Arial,sans-serif; box-shadow:0 2px 12px #15151565; }
-.v1-hotspot button[aria-expanded="true"] span { background:#202020; }
-.v1-hotspot button:focus-visible { outline:2px solid var(--red); outline-offset:-1px; }
+.v1-hotspot button span { display:grid; place-items:center; width:29px; height:29px; border:1px solid #ffffff9e; border-radius:50%; background:#cc102073; color:white; font:700 19px/1 Arial,sans-serif; text-shadow:0 1px 2px #1717179e; box-shadow:0 1px 5px #1515154a; }
+.v1-hotspot button[aria-expanded="true"] span { background:#a20a1ab8; }
+.v1-hotspot button:focus-visible { outline:none; } .v1-hotspot button:focus-visible span { outline:2px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px var(--red-dark); }
 .v1-hotspot:has(button[aria-expanded="true"]) { z-index:2; }
 .v1-hotspot-note { pointer-events:auto; position:absolute; z-index:2; bottom:calc(100% - 13px); right:calc(100% - 19px); width:min(14.5rem,62vw); padding:.72rem .85rem; border:1px solid #ebd8da; border-top:2px solid var(--red); border-radius:.4rem; background:#fff; color:var(--ink); box-shadow:0 8px 24px #16161623; font-size:.85rem; line-height:1.35; }
 .v1-hotspot-note p { margin:.26rem 0 .4rem; }
@@ -19,11 +19,9 @@
 .v1-hotspot--grille { top:66%;left:87%; }
 .v1-hotspot--rear { top:66%;left:12%; }
 .v1-hotspot--rear .v1-hotspot-note { right:auto;left:calc(100% - 22px);transform:none; }
-.v1-hotspot-hint { position:absolute;left:3%;bottom:-.7rem;font-size:.71rem;font-weight:700;letter-spacing:.015em;color:#404040;background:#ffffffec;border:1px solid #e5e3e3;border-radius:3rem;padding:.22rem .55rem; }
 @media(max-width:780px) {
   .v1-hotspot--rear .v1-hotspot-note { left:16px; }
   .v1-hotspot--grille .v1-hotspot-note { transform:translateX(-95%); }
-  .v1-hotspot-hint { left:0;bottom:-.37rem; }
   .v1-hotspot button span { width:25px;height:25px;font-size:17px; }
 }
 

@@ -1,13 +1,4 @@
 (() => {
-  const pic = document.querySelector('.v1-photo-open'), modal = document.querySelector('.v1-photo-dialog');
-  if(pic && typeof modal?.showModal === 'function'){
-    pic.setAttribute('aria-haspopup','dialog');
-    pic.addEventListener('click',e=>{
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();modal.querySelector('img').src=pic.href;modal.showModal();
-    });
-    modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
-  }
   const signalNotes=["Мигает или горит постоянно? Меняется ли тяга? Скажите, после чего загорелся индикатор.","Уточните, где слышен стук и при какой скорости или на каких неровностях он появляется.","Назовите момент рывка: при старте, разгоне или переключении. Важно, прогрета ли коробка.","Скажите, пропал ли холод сразу или постепенно, слышен ли посторонний шум и с какой стороны дует тёплым.","Подготовьте пробег, год выпуска и список работ с последнего обслуживания."];
   const list=document.querySelector('.symptom-list');
   if(list){

@@ -13,13 +13,13 @@
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
   <link rel="stylesheet" href="motion.css?v=lights3">
   <script defer src="motion.js?v=lights3"></script>
-  <link rel="stylesheet" href="hotspots.css?v=touch2">
+  <link rel="stylesheet" href="hotspots.css?v=quiet">
   <script defer src="hotspots.js?v=touch2"></script>
-  <link rel="stylesheet" href="wide-motion.css?v=1">
-  <script defer src="wide-motion.js?v=1"></script>
+  <link rel="stylesheet" href="wide-motion.css?v=quiet">
+  <script defer src="wide-motion.js?v=quiet"></script>
 </head>
 <body>
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=touch" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="../variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=touch" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=touch" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=touch" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=polish" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="../variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=polish" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=touch" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=touch" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">К содержанию</a>
 
   <div class="page" id="top">
@@ -74,7 +74,6 @@
             </g>
           </svg>
           <div class="v1-hotspots" hidden>
-            <span class="v1-hotspot-hint" aria-hidden="true">Нажмите на точки</span>
             <div class="v1-hotspot v1-hotspot--hood">
               <button type="button" aria-label="Под капотом: что проверяют" aria-controls="v1-hood-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
               <div class="v1-hotspot-note" id="v1-hood-note" hidden><strong>Под капотом</strong><p>Проверяем двигатель и выясняем, почему загорелся Check Engine или пропала тяга.</p><a href="#services">К услугам сервиса</a></div>
@@ -115,11 +114,8 @@
         </div>
         <div class="about-photo">
           <img src="assets/about.webp" alt="" loading="lazy" decoding="async">
-          <a class="v1-photo-open" href="assets/about.webp">Рассмотреть фото <span aria-hidden="true">+</span></a>
         </div>
       </section>
-
-      <dialog class="v1-photo-dialog" aria-labelledby="v1-photo-title"><div><h2 id="v1-photo-title">О сервисе</h2><form method="dialog"><button type="submit" aria-label="Закрыть фото">×</button></form><img alt="Иллюстрация к разделу об автосервисе"></div></dialog>
 
       <section class="services frame" id="services" aria-labelledby="services-heading">
         <div class="section-heading">
