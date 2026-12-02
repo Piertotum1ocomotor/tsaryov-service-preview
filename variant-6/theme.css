@@ -20,3 +20,22 @@
 .button-row .button{min-inline-size:8rem}
 @media(max-width:375px){.button-row .button{min-inline-size:0}}
 @media(prefers-reduced-motion:reduce){.hero-bg.incoming,.hero-copy,.hero-copy.is-out{transition:none!important}}
+
+/* One interactive inspection illustration, scoped to the services section. */
+.lift-demo{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);margin:clamp(1.6rem,3.2vw,3rem) 0 0;background:#f5f5f5;border:1px solid #e2e3e3;border-top:3px solid var(--deep-red);overflow:hidden}
+.lift-demo__art{position:relative;min-height:0;display:grid;place-items:center;background:#edf0f1}
+.lift-demo__art svg{display:block;width:100%;height:auto;max-width:610px}
+.lift-demo__copy{padding:clamp(1rem,2.8vw,2.2rem)}
+.lift-demo__copy h3{font-size:clamp(1.35rem,2.25vw,2.2rem);line-height:1.1;margin:.35rem 0 .75rem;letter-spacing:-.03em}
+.lift-demo__steps{list-style:none;counter-reset:liftstep;margin:0 0 1rem;padding:0;display:grid;gap:.24rem;color:#424242}
+.lift-demo__steps li{counter-increment:liftstep;display:grid;grid-template-columns:1.45rem 1fr;gap:.4rem;align-items:start;font-size:.87rem;line-height:1.35;padding:.24rem 0}
+.lift-demo__steps li::before{content:counter(liftstep,decimal-leading-zero);color:#a21923;font-size:.69rem;font-weight:850;padding-top:.1rem}
+.lift-demo__steps li[aria-current="step"]{color:#86131a;font-weight:800}
+.lift-demo__run{font:inherit;font-size:.72rem;text-align:center}
+.lift-demo__run[aria-disabled="true"]{cursor:wait;background:#7b1d24;border-color:#7b1d24}
+.lift-demo__carrier{transition:transform .92s cubic-bezier(.45,.02,.26,1)}
+.lift-demo[data-stage="rise"] .lift-demo__carrier,.lift-demo[data-stage="inspect"] .lift-demo__carrier{transform:translateY(-82px)}
+.lift-demo__inspection{opacity:0;transition:opacity .22s ease-out}
+.lift-demo[data-stage="inspect"] .lift-demo__inspection{opacity:1}
+@media(max-width:690px){.lift-demo{grid-template-columns:1fr}.lift-demo__art svg{max-width:470px}}
+@media(prefers-reduced-motion:reduce){.lift-demo__carrier,.lift-demo__inspection{transition:none!important}}

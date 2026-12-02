@@ -8,13 +8,13 @@
   <title>Царёв Сервис — автосервис в Самаре</title>
   <link rel="icon" href="assets/brand-original.webp" type="image/webp">
   <link rel="preload" href="assets/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="interactions.js?v=3" defer></script>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
 </head>
 <body>
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=phone" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=phone" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=phone" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=phone" aria-label="Вариант 4" aria-current="page">4</a></li><li><a href="../variant-5/?v=phone" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=phone" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=phone" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=interactive" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=interactive" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=interactive" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=interactive" aria-label="Вариант 4" aria-current="page">4</a></li><li><a href="../variant-5/?v=interactive" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=interactive" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=interactive" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header">
@@ -131,10 +131,42 @@
           <h2 id="visit-title">Как проходит визит</h2>
         </div>
         <ol class="visit-steps" role="list">
-          <li><span class="step-number" aria-hidden="true">1</span><h3>Запись</h3><p>Договоритесь о времени. Назовите марку, модель, год выпуска и нужную работу. Опишите симптом и когда он проявляется.</p></li>
-          <li><span class="step-number" aria-hidden="true">2</span><h3>Осмотр</h3><p>Мастер осматривает автомобиль и при необходимости проводит диагностику.</p></li>
-          <li><span class="step-number" aria-hidden="true">3</span><h3>Согласование</h3><p>Перед ремонтом обсудите с мастером перечень работ, стоимость и сроки.</p></li>
-          <li><span class="step-number" aria-hidden="true">4</span><h3>Выдача</h3><p>Уточните, какие работы выполнены, на что обратить внимание после ремонта и когда нужен следующий осмотр.</p></li>
+          <li>
+            <details class="visit-step" name="visit-steps" open>
+              <summary>
+                <span class="step-number" aria-hidden="true">1</span>
+                <span class="visit-step-title">Запись<span class="visit-step-indicator" aria-hidden="true"></span></span>
+              </summary>
+              <p>Договоритесь о времени. Назовите марку, модель, год выпуска и нужную работу. Опишите симптом и когда он проявляется.</p>
+            </details>
+          </li>
+          <li>
+            <details class="visit-step" name="visit-steps">
+              <summary>
+                <span class="step-number" aria-hidden="true">2</span>
+                <span class="visit-step-title">Осмотр<span class="visit-step-indicator" aria-hidden="true"></span></span>
+              </summary>
+              <p>Мастер осматривает автомобиль и при необходимости проводит диагностику.</p>
+            </details>
+          </li>
+          <li>
+            <details class="visit-step" name="visit-steps">
+              <summary>
+                <span class="step-number" aria-hidden="true">3</span>
+                <span class="visit-step-title">Согласование<span class="visit-step-indicator" aria-hidden="true"></span></span>
+              </summary>
+              <p>Перед ремонтом обсудите с мастером перечень работ, стоимость и сроки.</p>
+            </details>
+          </li>
+          <li>
+            <details class="visit-step" name="visit-steps">
+              <summary>
+                <span class="step-number" aria-hidden="true">4</span>
+                <span class="visit-step-title">Выдача<span class="visit-step-indicator" aria-hidden="true"></span></span>
+              </summary>
+              <p>Уточните, какие работы выполнены, на что обратить внимание после ремонта и когда нужен следующий осмотр.</p>
+            </details>
+          </li>
         </ol>
       </section>
 

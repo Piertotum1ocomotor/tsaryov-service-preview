@@ -77,3 +77,15 @@ em{font-style:normal;font-weight:inherit}.hero-copy h1 em{color:#f1aa98;margin-l
 }
 @media(max-width:370px){.hero-copy h1{font-size:clamp(2.05rem,10vw,2.4rem)}.eyebrow,.section-index{letter-spacing:.075em}.steps{gap:.8rem}.guide-list>div{gap:.55rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.motion [data-reveal]{opacity:1;transform:none}}
+
+/* The same interaction can display an approved short workshop clip later. */
+.repair-media-link{position:absolute;right:.9rem;bottom:.9rem;z-index:1;display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem .73rem;border:1px solid #bba7a0;background:#181517ed;color:#fff;font-size:.78rem;font-weight:650}
+.repair-media-link:hover{border-color:var(--red);color:#ffd1c4}
+.repair-viewer{width:min(58rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:0;background:#171517;color:var(--silk);border:1px solid #79645f}
+.repair-viewer::backdrop{background:#080708d9}
+.repair-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.6rem .9rem;border-bottom:1px solid var(--line)}
+.repair-viewer-head h2{font-size:clamp(1rem,2vw,1.3rem);line-height:1.2}
+.repair-viewer-head button{min-height:2.75rem;padding:.35rem .65rem;color:inherit;font:600 .84rem/1.2 var(--sans);border:1px solid #806d67;background:#281f20}
+.repair-viewer-head button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.repair-viewer img:not([hidden]),.repair-viewer video:not([hidden]){display:block;width:100%;max-height:calc(100vh - 7rem);max-height:calc(100dvh - 7rem);object-fit:contain;background:#101012}
+.repair-viewer [hidden]{display:none}

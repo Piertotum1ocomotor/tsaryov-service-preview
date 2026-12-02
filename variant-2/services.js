@@ -3,6 +3,60 @@ const servicesContent = document.querySelector(".services-content");
 const tabs = [...tabList.querySelectorAll("button")];
 const panels = tabs.map((tab) => document.getElementById(tab.dataset.panel));
 
+const artwork = document.querySelector(".services-art");
+const photos = [
+  "assets/interior.webp",
+  "../variant-3/assets/maintenance.webp",
+  "../variant-3/assets/repair.webp",
+  "../variant-1/assets/engine.webp",
+];
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let currentPhoto = artwork?.querySelector("img");
+let fadeAnimation;
+let photoRequest = 0;
+let activeTab = -1;
+
+async function changePhoto(index, animate) {
+  if (!currentPhoto) return;
+  const request = ++photoRequest;
+  const incoming = document.createElement("img");
+  incoming.alt = "";
+  incoming.decoding = "async";
+  incoming.src = photos[index];
+  try {
+    if (incoming.decode) await incoming.decode();
+    else await new Promise((resolve, reject) => {
+      if (incoming.complete) return incoming.naturalWidth ? resolve() : reject();
+      incoming.addEventListener("load", resolve, { once: true });
+      incoming.addEventListener("error", reject, { once: true });
+    });
+  } catch { return; }
+  if (request !== photoRequest) return;
+
+  // If a previous fade is still running, settle on the last image before starting another.
+  fadeAnimation?.cancel();
+  const outgoing = currentPhoto;
+  artwork.classList.add("services-art--layered");
+  artwork.append(incoming);
+  currentPhoto = incoming;
+
+  if (!animate || reducedMotion.matches || !incoming.animate) {
+    outgoing.remove();
+    return;
+  }
+
+  const motion = incoming.animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    { duration: 340, easing: "ease-out" },
+  );
+  fadeAnimation = motion;
+  motion.finished.catch(() => {}).finally(() => outgoing.remove());
+}
+
+reducedMotion.addEventListener?.("change", (event) => {
+  if (event.matches) fadeAnimation?.cancel();
+});
+
 function selectService(selectedIndex, moveFocus = false) {
   tabs.forEach((tab, index) => {
     const selected = index === selectedIndex;
@@ -11,6 +65,10 @@ function selectService(selectedIndex, moveFocus = false) {
     panels[index].hidden = !selected;
   });
 
+  if (selectedIndex !== activeTab) {
+    if (activeTab !== -1) changePhoto(selectedIndex, true);
+    activeTab = selectedIndex;
+  }
   if (moveFocus) tabs[selectedIndex].focus();
 }
 

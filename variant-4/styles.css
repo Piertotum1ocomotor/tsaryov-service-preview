@@ -945,3 +945,44 @@ summary::-webkit-details-marker { display: none; }
     border-color: currentColor;
   }
 }
+
+/* Visit diagram uses native disclosure controls, including without JavaScript. */
+.visit-step summary { display: block; cursor: pointer; list-style: none; }
+.visit-step summary::-webkit-details-marker { display: none; }
+.visit-step summary:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 4px; }
+.visit-step-title {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin-top: .95rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.visit-step-indicator {
+  display: inline-block;
+  flex: 0 0 .48rem;
+  width: .48rem;
+  height: .48rem;
+  margin: 0 .15rem;
+  align-self: center;
+  color: var(--accent-dark);
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.visit-step[open] .visit-step-indicator { transform: translateY(.1rem) rotate(225deg); }
+.visit-step[open] .step-number { background: var(--accent-dark); color: var(--paper); }
+.visit-step summary:hover .visit-step-title { color: var(--accent-dark); }
+@media (prefers-reduced-motion: no-preference) {
+  .visit-step-indicator { transition: transform 180ms ease; }
+  .visit-step[open] p { animation: visit-step-reveal 270ms ease-out both; }
+  @keyframes visit-step-reveal { from { opacity: .25; transform: translateY(-.25rem); } }
+}
+@media (max-width: 47.5rem) {
+  .visit-steps li { display: block; }
+  .visit-step summary { display: grid; grid-template-columns: 2.35rem minmax(0, 1fr); column-gap: .75rem; align-items: center; }
+  .visit-step-title { margin-top: 0; }
+  .visit-step p { margin-inline-start: 3.1rem; }
+}

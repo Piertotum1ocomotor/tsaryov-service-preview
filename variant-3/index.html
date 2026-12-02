@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
   <style>#hero-title > span:not(:first-child) { font-size: .88em; }</style>
   <link rel="stylesheet" href="parts-ticker.css?v=3">
+  <link rel="stylesheet" href="parts-focus.css?v=1">
+  <script defer src="parts-focus.js?v=1"></script>
 </head>
 <body id="top">
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=phone" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=phone" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=phone" aria-label="Вариант 3" aria-current="page">3</a></li><li><a href="../variant-4/?v=phone" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=phone" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=phone" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=phone" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=interactive" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=interactive" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=interactive" aria-label="Вариант 3" aria-current="page">3</a></li><li><a href="../variant-4/?v=interactive" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=interactive" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=interactive" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=interactive" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="shell shell--header header-row">
@@ -144,6 +146,7 @@
     </section>
 
     <section class="parts section" aria-labelledby="parts-title" id="parts">
+      <div class="parts-spot" aria-hidden="true"></div>
       <div class="shell">
         <h2 id="parts-title">Запчасти на складе</h2>
         <div class="parts-facts">
@@ -161,6 +164,17 @@
           <p>На работы действует гарантия. Условия уточняйте для выбранной работы.</p>
         </div>
         <a class="button button--outline button--light" href="#branches">Подобрать запчасти</a>
+        <div class="parts-pick" hidden>
+          <div class="parts-pick-options" role="group" aria-label="Посмотреть детали на фото">
+            <button type="button" aria-pressed="false" data-part="brakes">Тормоза</button>
+            <button type="button" aria-pressed="false" data-part="filter">Фильтры</button>
+            <button type="button" aria-pressed="false" data-part="plugs">Свечи</button>
+          </div>
+          <div class="parts-pick-result" hidden>
+            <svg class="parts-pick-image" aria-hidden="true" viewBox="1240 6 440 480" preserveAspectRatio="xMidYMid slice"><image href="assets/parts.webp" width="1700" height="567"/></svg>
+            <p class="parts-pick-info" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
       <div class="parts-ticker" role="group" aria-label="Виды запчастей">
         <div class="parts-ticker-viewport">

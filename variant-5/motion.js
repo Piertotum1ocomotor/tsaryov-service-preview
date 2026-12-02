@@ -13,6 +13,59 @@
     });
   }
 
+
+  const mediaLink = document.querySelector("[data-repair-media]");
+  const viewer = document.querySelector("#repair-viewer");
+  if (mediaLink && viewer && typeof viewer.showModal === "function") {
+    const photo = viewer.querySelector("img");
+    const video = viewer.querySelector("video");
+    // Supply data-video-src only after a workshop clip is approved and available.
+    function usePhoto() {
+      video.hidden = true;
+      photo.hidden = false;
+      photo.src = mediaLink.href;
+    }
+    function approvedVideo() {
+      if (!mediaLink.dataset.videoSrc) return null;
+      try {
+        const source = new URL(mediaLink.dataset.videoSrc, location.href);
+        return source.origin === location.origin && /^https?:$/.test(source.protocol) ? source : null;
+      } catch {
+        return null;
+      }
+    }
+    mediaLink.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.showModal();
+      const source = approvedVideo();
+      if (source) {
+        photo.hidden = true;
+        video.hidden = false;
+        video.src = source.href;
+        video.play().catch(() => { /* Native controls remain available. */ });
+      } else {
+        usePhoto();
+      }
+    });
+    video.addEventListener("error", () => {
+      if (viewer.open && !video.hidden) usePhoto();
+    });
+    viewer.addEventListener("close", () => {
+      video.pause();
+      if (video.hasAttribute("src")) {
+        video.removeAttribute("src");
+        video.load();
+      }
+      if (document.activeElement === document.body) mediaLink.focus();
+    });
+    viewer.addEventListener("click", event => {
+      if (event.target !== viewer) return;
+      const box = viewer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+    });
+  }
+
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   if (reduced.matches || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("motion");

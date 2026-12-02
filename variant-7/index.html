@@ -9,10 +9,11 @@
 <meta name="description" content="Диагностика, техническое обслуживание, ремонт автомобилей и подбор запчастей. Два филиала «Царёв Сервис» в Самаре.">
 <link rel="icon" href="../variant-4/assets/brand-original.webp">
 <link rel="stylesheet" href="../preview-switcher.css?v=phone">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=branches">
+<script defer src="branches.js"></script>
 </head>
 <body>
-<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=phone" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=phone" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=phone" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=phone" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=phone" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=phone" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=phone" aria-label="Вариант 7" aria-current="page">7</a></li></ul></nav>
+<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=interactive" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=interactive" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=interactive" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=interactive" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=interactive" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=interactive" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=interactive" aria-label="Вариант 7" aria-current="page">7</a></li></ul></nav>
 <a class="skip" href="#main">К содержанию</a>
 <header class="head" id="top">
   <div class="shell head-inner">
@@ -125,11 +126,34 @@
 </section>
 <section class="contact light" id="contacts" aria-labelledby="contacts-title">
   <div class="shell contact-grid">
-    <div class="contact-intro"><p class="eyebrow">( Самара )</p><h2 id="contacts-title">Запись<br> <em>в автосервис</em></h2><p>Выберите удобный филиал и позвоните. Оба работают с понедельника по пятницу, с 9:00 до 19:00.</p></div>
-    <div class="contact-car" aria-hidden="true"><img src="../variant-4/assets/hero-cutout.webp" width="1720" height="694" alt="" loading="lazy"></div>
-    <div class="contacts-box">
-      <article><h3>Ул. Стара-Загора, 168Б</h3><a href="tel:+79272616363"><span>Запись · Михаил</span><strong>+7 927 261-63-63</strong></a><a href="tel:+79023785533"><span>Запчасти · Евгений</span><strong>+7 902 378-55-33</strong></a></article>
-      <article><h3>Ташкентский переулок, 68</h3><a href="tel:+79270114411"><span>Запись · Дмитрий</span><strong>+7 927 011-44-11</strong></a><a href="tel:+79270116611"><span>Запчасти · Роман</span><strong>+7 927 011-66-11</strong></a></article>
+    <div class="contact-intro">
+      <p class="eyebrow">( Самара )</p><h2 id="contacts-title">Запись<br> <em>в автосервис</em></h2>
+      <p>Выберите удобный филиал и позвоните. Оба работают с понедельника по пятницу, с 9:00 до 19:00.</p>
+      <div class="branch-picker" data-branch-picker hidden>
+        <label for="branch-select">Филиал</label>
+        <select id="branch-select" aria-controls="branch-photos branch-info">
+          <option value="stara">Ул. Стара-Загора, 168Б</option>
+          <option value="tashkent">Ташкентский переулок, 68</option>
+        </select>
+      </div>
+    </div>
+    <div class="branch-photos" id="branch-photos">
+      <figure data-branch-photo="stara"><img src="../variant-4/assets/stara-service.webp?v=2" width="1000" height="750" alt="Фасад филиала на Стара-Загоре" loading="lazy" decoding="async"></figure>
+      <figure data-branch-photo="tashkent"><img src="../variant-4/assets/tashkent-service.webp?v=2" width="1000" height="750" alt="Фасад филиала в Ташкентском переулке" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="contacts-box" id="branch-info">
+      <article data-branch-info="stara">
+        <h3>Ул. Стара-Загора, 168Б</h3>
+        <a href="tel:+79272616363"><span>Запись · Михаил</span><strong>+7 927 261-63-63</strong></a>
+        <a href="tel:+79023785533"><span>Запчасти · Евгений</span><strong>+7 902 378-55-33</strong></a>
+        <a class="pill red branch-call" data-branch-call href="tel:+79272616363" aria-label="Позвонить для записи: Ул. Стара-Загора, 168Б">Позвонить</a>
+      </article>
+      <article data-branch-info="tashkent">
+        <h3>Ташкентский переулок, 68</h3>
+        <a href="tel:+79270114411"><span>Запись · Дмитрий</span><strong>+7 927 011-44-11</strong></a>
+        <a href="tel:+79270116611"><span>Запчасти · Роман</span><strong>+7 927 011-66-11</strong></a>
+        <a class="pill red branch-call" data-branch-call href="tel:+79270114411" aria-label="Позвонить для записи: Ташкентский переулок, 68">Позвонить</a>
+      </article>
     </div>
   </div>
 </section>

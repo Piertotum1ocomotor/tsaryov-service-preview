@@ -98,9 +98,7 @@ h2 em{color:var(--redtext);font-style:normal}
 .contact{padding:clamp(23px,5vw,65px) 0 clamp(45px,7vw,95px);overflow:hidden}
 .contact-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,.72fr) minmax(0,1.12fr);align-items:center;gap:clamp(16px,3vw,41px)}
 .contact-grid h2{font-size:clamp(2.15rem,4.25vw,4.2rem)}
-.contact-car{position:relative;isolation:isolate;display:grid;align-items:center;height:100%;min-height:150px}
-.contact-car::after{content:"";position:absolute;z-index:-1;inset:11% 8% 8%;background:linear-gradient(130deg,#e5422c,#a4241b);border-radius:34px;transform:skew(-14deg,-14deg)}
-.contact-car img{width:130%;max-width:none;justify-self:center;transform:rotate(-12deg);filter:drop-shadow(0 14px 10px #1d110680)}
+
 .contacts-box{background:var(--dark2);color:var(--paper);padding:clamp(18px,2.5vw,30px);border-radius:16px}
 .contacts-box article+article{border-top:1px solid #666862;margin-top:15px;padding-top:17px}
 .contacts-box h3{font-size:1.13rem;margin-bottom:10px}
@@ -110,12 +108,26 @@ h2 em{color:var(--redtext);font-style:normal}
 footer{overflow:hidden}
 .foot-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:26px;font-size:.87rem}
 .foot-word{text-align:center;white-space:nowrap;font-size:min(11.5vw,154px);line-height:.87;letter-spacing:-.072em;color:#969b8d41;font-weight:850;padding:34px 0 7px}
-@media(max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}.contact-car{display:none}.head-inner{gap:24px}.head nav{gap:15px}}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}.head-inner{gap:24px}.head nav{gap:15px}}
 @media(max-width:690px){
 .head-inner{flex-wrap:wrap;gap:0 15px;padding:7px 0;min-height:64px}.head nav{order:3;width:100%;justify-content:space-between;gap:10px}.head nav a{display:flex;align-items:center;min-height:34px;font-size:.77rem}
 .hero-stage{height:clamp(205px,50vw,330px)}.hero-stage h1{font-size:12vw;padding-top:26px}.hero-car{width:110%;bottom:1%}.hero-floor{clip-path:polygon(12% 89%,80% 47%,91% 100%,0 100%)}
 .hero-under{grid-template-columns:1fr;padding-top:21px;gap:20px}.hero-card{width:min(100%,345px);grid-template-columns:33% 1fr}
 .about-grid,.mosaic,.services-layout,.parts-inner,.contact-grid{grid-template-columns:1fr}.about-photo{aspect-ratio:1.42}.type-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.mosaic-lead{min-height:300px}.mosaic-photos img{aspect-ratio:1.6}.service-grid{gap:9px}
-.contact-car{display:grid;min-height:150px;width:min(61%,240px);justify-self:center}.contact-car img{width:110%}.foot-row{flex-wrap:wrap}.foot-row .identity{width:100%}
+.foot-row{flex-wrap:wrap}.foot-row .identity{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Branch selector and matched facade/contact panel. */
+.contact [hidden]{display:none!important}
+.branch-picker{display:grid;gap:5px;width:min(100%,23rem);margin-top:1.15rem}
+.branch-picker label{font-weight:730;font-size:.83rem}
+.branch-picker select{width:100%;min-height:46px;font:inherit;font-size:.9rem;font-weight:650;color:var(--ink);background:var(--paper);border:1px solid #bdb2a3;border-radius:9px;padding:8px 11px}
+.branch-picker select:focus-visible{outline:3px solid #b3281d;outline-offset:3px}
+.branch-photos{display:grid;gap:12px;position:relative;isolation:isolate;min-width:0;padding:10px}
+.branch-photos::before{content:"";position:absolute;z-index:-1;inset:11% 4%;background:linear-gradient(130deg,#e5422c,#a4241b);border-radius:22px;transform:skew(-7deg,-6deg)}
+.branch-photos figure{aspect-ratio:4/3;overflow:hidden;border-radius:13px;margin:0;background:#d5cec2}
+.branch-photos img{width:100%;height:100%;object-fit:cover}
+.contacts-box article[hidden]+article:not([hidden]){border-top:0;margin-top:0;padding-top:0}
+.contacts-box .branch-call{display:inline-flex;min-height:44px;border:0;justify-content:center;color:#fff;margin-top:13px}
+@media(min-width:691px) and (max-width:900px){.contact-grid .contact-intro{grid-column:1/-1}.contact-grid .branch-photos{align-self:start}}

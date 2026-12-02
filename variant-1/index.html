@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
   <link rel="stylesheet" href="motion.css?v=lights3">
   <script defer src="motion.js?v=lights3"></script>
+  <link rel="stylesheet" href="hotspots.css?v=1">
+  <script defer src="hotspots.js?v=1"></script>
 </head>
 <body>
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=phone" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="../variant-2/?v=phone" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=phone" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=phone" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=phone" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=phone" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=phone" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=interactive" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="../variant-2/?v=interactive" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=interactive" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=interactive" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=interactive" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=interactive" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=interactive" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">К содержанию</a>
 
   <div class="page" id="top">
@@ -69,6 +71,16 @@
               <ellipse cx="1661" cy="438" rx="66" ry="3" fill="url(#v1-lens)" opacity=".54"/>
             </g>
           </svg>
+          <div class="v1-hotspots" hidden>
+            <div class="v1-hotspot v1-hotspot--hood">
+              <button type="button" aria-label="Что проверяют под капотом" aria-controls="v1-hood-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
+              <div class="v1-hotspot-note" id="v1-hood-note" hidden><strong>Под капотом</strong><p>Проверяем двигатель и выясняем, почему загорелся Check Engine или пропала тяга.</p><a href="#services">К услугам сервиса</a></div>
+            </div>
+            <div class="v1-hotspot v1-hotspot--wheel">
+              <button type="button" aria-label="Что проверяют у колеса" aria-controls="v1-wheel-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
+              <div class="v1-hotspot-note" id="v1-wheel-note" hidden><strong>У переднего колеса</strong><p>Осматриваем тормозные диски, колодки и подвеску. Ищем причину стука или вибрации.</p><a href="#services">К услугам сервиса</a></div>
+            </div>
+          </div>
         </div>
 
         <ul class="hero-facts" aria-label="Кратко о сервисе">

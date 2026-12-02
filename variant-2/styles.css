@@ -413,3 +413,7 @@ h1 {
   .parts-art::after { background: linear-gradient(180deg, #fff 0%, #fff0 30%, #fff0 83%, #fff 100%); }
   .footer-inner { display: grid; justify-content: start; }
 }
+
+/* All service photos share the same responsive frame, so tabs do not shift layout. */
+.services-art--layered img { position: absolute; inset: 0; }
+.services-art--layered::after { pointer-events: none; }
