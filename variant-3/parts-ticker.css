@@ -22,9 +22,9 @@
 .parts-ticker-toggle:focus-visible + .parts-ticker-control { outline:2px solid #ff5360;outline-offset:-4px; }
 .parts-ticker-play,.parts-ticker-toggle:checked + .parts-ticker-control .parts-ticker-pause { display:none; }
 .parts-ticker-toggle:checked + .parts-ticker-control .parts-ticker-play { display:block; }
-.parts-ticker-toggle:checked ~ .parts-ticker-viewport .parts-ticker-track,
-.parts-ticker-viewport:hover .parts-ticker-track { animation-play-state:paused; }
-@media (max-width:47.5rem) {
+.parts-ticker-toggle:checked ~ .parts-ticker-viewport .parts-ticker-track { animation-play-state:paused; }
+@media (hover:hover) { .parts-ticker-viewport:hover .parts-ticker-track { animation-play-state:paused; } }
+@media (max-width:45rem) {
   #parts > .shell { padding-bottom:clamp(6.4rem,24vw,11.5rem); }
   #parts { background-position:79% calc(100% - 3rem); }
 }
