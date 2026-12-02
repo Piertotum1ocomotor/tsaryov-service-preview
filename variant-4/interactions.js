@@ -153,3 +153,14 @@ document.querySelectorAll("[data-price-questions]").forEach(prices => {
     }
   });
 });
+
+(() => {
+  const artwork = document.querySelector(".parts-art");
+  if (!artwork || typeof IntersectionObserver !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const intro = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .26)) return;
+    artwork.classList.add("v4-part-arrives");
+    intro.disconnect();
+  }, { threshold: .26 });
+  intro.observe(artwork);
+})();

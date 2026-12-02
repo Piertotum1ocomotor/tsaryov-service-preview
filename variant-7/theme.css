@@ -169,3 +169,17 @@ details[open]>summary .feature-icon::before{content:"−"}
 .contacts-box [data-contact-mode].is-priority{background:#343d35;border-inline-start-color:#ff705b;border-radius:4px}
 .contacts-box .branch-call{max-width:100%;text-align:center}
 @media(prefers-reduced-motion:reduce){.purpose-options span,.contacts-box [data-contact-mode]{transition:none}}
+
+/* Editorial motion follows the existing type, image and diagonal layers. */
+@media(prefers-reduced-motion:no-preference){
+  .hero-stage h1{animation:v7-type-settle 670ms cubic-bezier(.19,.88,.25,1) both}
+  .hero-floor{animation:v7-floor-sweep 720ms cubic-bezier(.2,.85,.23,1) both}
+  .hero-car{animation:v7-car-roll 890ms 65ms cubic-bezier(.18,.82,.24,1) both}
+  .about-photo.is-in-frame img{animation:v7-photo-frame 670ms cubic-bezier(.19,.84,.24,1) both}
+  .branch-photos .is-new-facade img{animation:v7-facade-frame 390ms cubic-bezier(.2,.8,.28,1) both}
+}
+@keyframes v7-type-settle{from{transform:translateY(16px);opacity:.54;clip-path:inset(0 0 25% 0)}to{transform:translateY(0);opacity:1;clip-path:inset(0)}}
+@keyframes v7-floor-sweep{from{transform:translateX(-12%);opacity:.4}to{transform:translateX(0);opacity:1}}
+@keyframes v7-car-roll{from{transform:translateX(-60%) translateY(9px) scale(.96);opacity:.66}to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
+@keyframes v7-photo-frame{from{transform:translateX(-2%) scale(1.10);filter:saturate(.72)}to{transform:translateX(0) scale(1);filter:none}}
+@keyframes v7-facade-frame{from{transform:translateX(3%) scale(1.08);opacity:.48}to{transform:translateX(0) scale(1);opacity:1}}

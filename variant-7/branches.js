@@ -1,4 +1,20 @@
 (() => {
+  const aboutPhoto = document.querySelector('.about-photo');
+  if (aboutPhoto && 'IntersectionObserver' in window &&
+      window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      const img = aboutPhoto.querySelector('img');
+      const play = () => {
+        const bounds = aboutPhoto.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < window.innerHeight) aboutPhoto.classList.add('is-in-frame');
+      };
+      if (img && !img.complete) img.addEventListener('load', play, { once: true });
+      else play();
+    }, { threshold: .24 });
+    observer.observe(aboutPhoto);
+  }
   const section = document.getElementById('contacts');
   if (!section) return;
   const picker = section.querySelector('[data-branch-picker]');
@@ -14,10 +30,16 @@
   if (!keys.length || photos.size !== keys.length || panels.size !== keys.length ||
       !keys.every(key => photos.has(key) && panels.get(key)?.querySelector('[data-branch-call]'))) return;
   const purposes = Array.from(section.querySelectorAll('input[name="contact-purpose"]'));
+  let lastBranch;
   function update() {
     const key = select.value;
     if (!photos.has(key) || !panels.has(key)) return;
-    for (const [id, photo] of photos) photo.hidden = id !== key;
+    const branchChanged = lastBranch !== undefined && key !== lastBranch;
+    for (const [id, photo] of photos) {
+      photo.hidden = id !== key;
+      if (branchChanged) photo.classList.toggle('is-new-facade', id === key);
+    }
+    lastBranch = key;
     const purpose = purposes.find(input => input.checked)?.value === 'parts' ? 'parts' : 'repair';
     for (const [id, panel] of panels) {
       panel.hidden = id !== key;

@@ -426,3 +426,10 @@ h1 {
   .visit-guide details[open] > p { animation:visit-answer-in .22s ease-out both; }
   @keyframes visit-answer-in { from { opacity:.4; transform:translateY(-.2rem); } }
 }
+
+
+@media (max-width: 760px) {
+  .services-content.enhanced .service-panel[hidden] { display: none !important; }
+  .symptom-list a[data-match-service] strong { position: relative; padding-inline-end: 1em; min-width: 0; }
+  .symptom-list a[data-match-service] strong::after { position: absolute; inset-inline-end: .18em; top: 50%; margin: 0; transform: translateY(-50%) rotate(45deg); }
+}

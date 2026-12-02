@@ -1,18 +1,26 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const lights = document.querySelector('.v1-lights');
-  const car = document.querySelector('.hero-photo img');
-  if (lights && 'IntersectionObserver' in window) {
-    let inView = false;
-    const sync = () => lights.toggleAttribute('data-running', inView && car?.complete && car.naturalWidth > 0 && !document.hidden && !reduced.matches);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      sync();
-    }, { rootMargin: '0px', threshold: .15 });
-    observer.observe(lights);
-    car?.addEventListener('load', sync, {once:true});
-    document.addEventListener('visibilitychange', sync);
-    reduced.addEventListener('change', sync);
+  if ('IntersectionObserver' in window) {
+    const lights = [...document.querySelectorAll('.v1-lights')].map(layer => ({
+      layer, car: layer.parentElement.querySelector('img'), inView: false
+    }));
+    const lookup = new Map(lights.map(item => [item.layer, item]));
+    const sync = item => item.layer.toggleAttribute('data-running',
+      item.inView && item.car?.complete && item.car.naturalWidth > 0 && !document.hidden && !reduced.matches);
+    const syncAll = () => lights.forEach(sync);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const item = lookup.get(entry.target);
+        item.inView = entry.isIntersecting && entry.intersectionRatio >= .15;
+        sync(item);
+      }
+    }, { threshold: .15 });
+    lights.forEach(item => {
+      observer.observe(item.layer);
+      item.car?.addEventListener('load', () => sync(item), {once:true});
+    });
+    document.addEventListener('visibilitychange', syncAll);
+    reduced.addEventListener('change', syncAll);
   }
 
   if ('IntersectionObserver' in window && !reduced.matches) {
