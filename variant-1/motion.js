@@ -1,14 +1,16 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const lights = document.querySelector('.v1-lights');
+  const car = document.querySelector('.hero-photo img');
   if (lights && 'IntersectionObserver' in window) {
     let inView = false;
-    const sync = () => lights.toggleAttribute('data-running', inView && !document.hidden && !reduced.matches);
+    const sync = () => lights.toggleAttribute('data-running', inView && car?.complete && car.naturalWidth > 0 && !document.hidden && !reduced.matches);
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       sync();
     }, { rootMargin: '0px', threshold: .15 });
     observer.observe(lights);
+    car?.addEventListener('load', sync, {once:true});
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);
   }

@@ -3,13 +3,14 @@
 .v1-light-flare { opacity:0; }
 .v1-carousel-controls { display:none; }
 @media (prefers-reduced-motion:no-preference) {
-  .v1-lights[data-running] .v1-light-flare { animation:v1-headlights 10s linear .6s infinite both; }
+  .v1-lights[data-running] .v1-light-flare { animation:v1-headlights 5s linear infinite both; }
   @keyframes v1-headlights {
-    0%,94%,100% { opacity:0; }
-    94.9% { opacity:.83; }
-    95.6% { opacity:1; }
-    97.2% { opacity:.76; }
-    98.7% { opacity:.22; }
+    0%,40%,100% { opacity:0; }
+    1.4% { opacity:.87; }
+    3.5% { opacity:1; }
+    18% { opacity:.98; }
+    28% { opacity:.62; }
+    37% { opacity:.17; }
   }
   .v1-reveal { animation:v1-reveal .58s cubic-bezier(.22,.61,.36,1) both; animation-delay:var(--v1-stagger,0ms); }
   @keyframes v1-reveal { from { opacity:.62; transform:translateY(13px); } to { opacity:1; transform:translateY(0); } }
