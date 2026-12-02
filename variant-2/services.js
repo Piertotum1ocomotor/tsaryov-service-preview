@@ -33,7 +33,6 @@ async function changePhoto(index, animate) {
   } catch { return; }
   if (request !== photoRequest) return;
 
-  // If a previous fade is still running, settle on the last image before starting another.
   fadeAnimation?.cancel();
   const outgoing = currentPhoto;
   artwork.classList.add("services-art--layered");
@@ -114,8 +113,8 @@ document.querySelectorAll("[data-match-service]").forEach(link => {
   link.addEventListener("click", event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (openLinkedService(link.hash.slice(1))) {
-      // Focus the selected category after its panel becomes visible, then let the
-      // native fragment navigation scroll to it and preserve Back/Forward.
+
+
       tabs.find(tab => '#' + tab.dataset.panel === link.hash)?.focus({ preventScroll: true });
     }
   });

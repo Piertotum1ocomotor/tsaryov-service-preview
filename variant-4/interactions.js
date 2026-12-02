@@ -102,3 +102,54 @@ if (navigator.clipboard?.writeText) {
     });
   });
 }
+
+document.querySelectorAll("[data-price-questions]").forEach(prices => {
+  const rows = Array.from(prices.querySelectorAll("dl > div")).map(row => ({
+    input: row.querySelector("input"),
+    name: row.querySelector(".price-questions-choice span").textContent.trim(),
+    amount: row.querySelector("dd").textContent.trim()
+  }));
+  const copy = prices.querySelector(".price-questions-copy");
+  const status = prices.querySelector(".price-questions-status");
+  const fallback = prices.querySelector(".price-questions-fallback");
+  const textarea = fallback.querySelector("textarea");
+  const selected = () => rows.filter(row => row.input.checked);
+  const note = entries => [
+    "Филиал: Самара, Ташкентский переулок, 68.",
+    "Подскажите, пожалуйста, актуальную стоимость этих работ:",
+    ...entries.map(row => "• " + row.name + " (пример в прайсе: " + row.amount + ")")
+  ].join("\n");
+  function refresh() {
+    const entries = selected();
+    copy.disabled = entries.length === 0;
+    status.textContent = entries.length ? "Выбрано: " + entries.length : "";
+    if (!fallback.hidden) {
+      fallback.hidden = copy.disabled;
+      textarea.value = entries.length ? note(entries) : "";
+    }
+  }
+  prices.classList.add("price-questions-ready");
+  prices.querySelector(".price-questions-tools").hidden = false;
+  prices.querySelector(".price-questions-hint").hidden = false;
+  rows.forEach(row => {
+    row.input.hidden = false;
+    row.input.addEventListener("change", refresh);
+  });
+  refresh();
+  copy.addEventListener("click", async () => {
+    const entries = selected();
+    if (!entries.length) return;
+    const value = note(entries);
+    try {
+      await navigator.clipboard.writeText(value);
+      fallback.hidden = true;
+      status.textContent = "Вопросы скопированы.";
+    } catch {
+      textarea.value = value;
+      fallback.hidden = false;
+      textarea.focus();
+      textarea.select();
+      status.textContent = "Скопируйте выделенный текст вручную.";
+    }
+  });
+});

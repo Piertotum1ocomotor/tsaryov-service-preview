@@ -13,17 +13,15 @@
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
   <style>#hero-title > span:not(:first-child) { font-size: .88em; }</style>
   <link rel="stylesheet" href="parts-ticker.css?v=3">
-  <link rel="stylesheet" href="parts-focus.css?v=1">
-  <script defer src="parts-focus.js?v=1"></script>
-  <link rel="stylesheet" href="wide-motion.css?v=quiet">
+  <link rel="stylesheet" href="parts-focus.css?v=parts2">
+  <script defer src="parts-focus.js?v=parts2"></script>
+  <link rel="stylesheet" href="wide-motion.css?v=detail">
   <script defer src="wide-motion.js?v=quiet"></script>
-  <link rel="stylesheet" href="clutch-demo.css?v=demo1">
-  <script defer src="clutch-demo.js?v=demo1"></script>
-  <link rel="stylesheet" href="../media/workshop/reel.css?v=1">
-  <script defer src="../media/workshop/reel.js?v=1"></script>
+  <link rel="stylesheet" href="../media/workshop/reel.css?v=inline2">
+  <script defer src="../media/workshop/reel.js?v=inline2"></script>
 </head>
 <body id="top">
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=footage" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=footage" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=footage" aria-label="Вариант 3" aria-current="page">3</a></li><li><a href="../variant-4/?v=footage" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=footage" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=footage" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=footage" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=detail" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=detail" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=detail" aria-label="Вариант 3" aria-current="page">3</a></li><li><a href="../variant-4/?v=detail" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=detail" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=detail" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=detail" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="shell shell--header header-row">
@@ -66,7 +64,7 @@
               <h3>Диагностика</h3>
               <p>Диагностика ходовой на вибростенде</p>
             </div>
-            <img class="service-photo" src="assets/diagnostics.webp" width="640" height="340" alt="" loading="lazy" decoding="async">
+            <div class="service-photo motion-media" style="--clip-y:46%"><img src="../media/workshop/stand.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" data-src="../media/workshop/stand.mp4"></video></div>
             <div class="service-body">
               <ul class="service-list" aria-label="Работы по диагностике">
                 <li>Подвеска</li>
@@ -94,7 +92,7 @@
               <h3>Ремонт</h3>
               <p>Ремонт АКПП и сцепления</p>
             </div>
-            <img class="service-photo" src="assets/repair.webp" width="640" height="340" alt="" loading="lazy" decoding="async">
+            <div class="service-photo motion-media" style="--clip-y:44%"><img src="../media/workshop/wheel-work.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" data-src="../media/workshop/wheel-work.mp4"></video></div>
             <div class="service-body">
               <ul class="service-list" aria-label="Основные виды ремонта">
                 <li>Двигатель</li>
@@ -143,55 +141,7 @@
       </div>
     </section>
 
-    <section class="clutch-demo section" aria-labelledby="clutch-demo-title">
-      <div class="shell clutch-layout">
-        <div class="clutch-copy">
-          <p class="clutch-kicker">Трансмиссия <span>СХЕМА 01</span></p>
-          <h2 id="clutch-demo-title">Что делает сцепление</h2>
-          <p class="clutch-intro">На схеме видно, когда двигатель связан с коробкой и когда сцепление прерывает передачу тяги.</p>
-          <div class="clutch-controls" hidden>
-            <button type="button" class="clutch-action" aria-pressed="false">Нажать педаль</button>
-          </div>
-          <p class="clutch-status" aria-live="polite">Педаль отпущена. Диск зажат, тяга передаётся к коробке.</p>
-        </div>
-        <div class="clutch-display">
-          <svg viewBox="0 0 460 245" role="img" aria-labelledby="clutch-svg-title">
-            <title id="clutch-svg-title">Схема передачи тяги от маховика через диск сцепления к коробке передач</title>
-            <defs>
-              <pattern id="clutch-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="#403639"/></pattern>
-              <linearGradient id="clutch-metal" x2="0" y2="1"><stop stop-color="#c4bdb9"/><stop offset="1" stop-color="#62585b"/></linearGradient>
-              <linearGradient id="clutch-red" x2="1" y2="0"><stop stop-color="#8d0b19"/><stop offset="1" stop-color="#ff5360"/></linearGradient>
-            </defs>
-            <rect width="460" height="245" fill="#1a1719"/><rect width="460" height="245" fill="url(#clutch-grid)"/>
-            <path d="M45 137h376" stroke="#63585b" stroke-dasharray="4 6"/>
-            <g stroke="#262123" stroke-width="2">
-              <path d="M39 126h110v22H39z" fill="url(#clutch-metal)"/><path d="M281 130h127v13H281z" fill="url(#clutch-metal)"/>
-              <path d="M150 80h20v114h-20c-12 0-18-12-18-25v-64c0-13 6-25 18-25z" fill="url(#clutch-metal)"/><ellipse cx="169" cy="137" rx="14" ry="57" fill="#b1a8a6"/>
-              <path d="M178 87h20v100h-20c-9 0-12-8-12-19v-62c0-11 3-19 12-19z" fill="#b22231"/><ellipse cx="196" cy="137" rx="12" ry="50" fill="url(#clutch-red)"/><ellipse cx="197" cy="137" rx="5" ry="18" fill="#4a383b"/>
-              <g class="clutch-press"><path d="M209 78h52l24 23v72l-24 23h-52z" fill="url(#clutch-metal)"/><ellipse cx="209" cy="137" rx="12" ry="59" fill="#8e8284"/><path d="M231 95h23l14 15v55l-14 15h-23z" fill="#443a3e"/><path d="M240 115l15 22-15 22m12-44 15 22-15 22" fill="none" stroke="#c9c0bc"/></g>
-              <path d="M321 124h14v25h-14m17-25h14v25h-14m17-25h14v25h-14" fill="none" stroke="#4d4245"/>
-            </g>
-            <path d="M42 137h101" class="clutch-running clutch-input"/>
-            <path d="M285 137h118" class="clutch-running clutch-output"/>
-            <g class="clutch-gap" fill="none" stroke="#ff6670" stroke-width="2"><path d="M202 204v11h27v-11"/><path d="M214 211h5"/></g>
-            <path d="M96 60h52l13 15m35-18v25m125-25h40v50" fill="none" stroke="#746569"/>
-            <g fill="#f6eded" font-family="Arial,sans-serif" font-size="13" font-weight="600"><text x="41" y="51">МАХОВИК</text><text x="180" y="47">ДИСК</text><text x="321" y="48">ПРИВОД КОРОБКИ</text></g>
-          </svg>
-        </div>
-      </div>
-    </section>
 
-<section class="workshop-reel workshop-reel--graphite" id="workshop-footage" aria-labelledby="workshop-footage-title">
-  <div class="workshop-reel__inner shell">
-    <div class="workshop-reel__intro"><p class="workshop-reel__kicker">Видео из сервиса</p><h2 id="workshop-footage-title">Работа у колеса</h2><p>Крупный план из ремзоны.</p></div>
-    <div class="workshop-reel__grid">
-      <figure class="workshop-clip"><div class="workshop-clip__media" style="--clip-position:50% 48%">
-        <img loading="lazy" decoding="async" src="../media/workshop/wheel-work.jpg" width="360" height="640" alt="Работа мастера у колеса">
-        <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" data-src="../media/workshop/wheel-work.mp4"></video>
-      </div><figcaption>Колесо и тормозной узел</figcaption></figure>
-    </div>
-  </div>
-</section>
 
     <section class="symptoms section" aria-labelledby="symptoms-title">
       <div class="shell visit-row">
@@ -226,14 +176,17 @@
         </div>
         <a class="button button--outline button--light" href="#branches">Подобрать запчасти</a>
         <div class="parts-pick" hidden>
-          <div class="parts-pick-options" role="group" aria-label="Посмотреть детали на фото">
-            <button type="button" aria-pressed="false" data-part="brakes">Тормоза</button>
+          <div class="parts-pick-options" role="group" aria-label="Выбрать запчасть">
+            <button type="button" aria-pressed="false" data-part="brakes">Диски</button>
             <button type="button" aria-pressed="false" data-part="filter">Фильтры</button>
             <button type="button" aria-pressed="false" data-part="plugs">Свечи</button>
           </div>
           <div class="parts-pick-result" hidden>
             <svg class="parts-pick-image" aria-hidden="true" viewBox="1240 6 440 480" preserveAspectRatio="xMidYMid slice"><image href="assets/parts.webp" width="1700" height="567"/></svg>
-            <p class="parts-pick-info" aria-live="polite"></p>
+            <div><p class="parts-pick-info" aria-live="polite"></p><div class="parts-pick-calls" aria-label="Позвонить в отдел запчастей">
+              <a href="tel:+79023785533" aria-label="Позвонить в отдел запчастей на Стара-Загоре">Стара-Загора</a>
+              <a href="tel:+79270116611" aria-label="Позвонить в отдел запчастей в Ташкентском переулке">Ташкентский пер.</a>
+            </div></div>
           </div>
         </div>
       </div>

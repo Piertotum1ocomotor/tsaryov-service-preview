@@ -68,7 +68,7 @@
           next.dataset.bgScene = n;
           next.setAttribute('aria-hidden', 'true');
           activeLayer.after(next);
-          // Establish opacity 0 before triggering the transition.
+
           next.getBoundingClientRect();
           next.classList.add('is-visible');
         }

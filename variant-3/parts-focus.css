@@ -10,3 +10,8 @@
 .parts-pick-image { display:block; width:3.65rem; height:2.4rem; flex:none; border-radius:.15rem; background:#111; }
 .parts-pick-info { margin:0; }
 @media(prefers-reduced-motion:no-preference) { .parts-spot { transition:opacity .24s ease; } .parts-pick-options button { transition:border-color .18s,background-color .18s; } .parts-pick-result.is-changing { animation:parts-focus-in .25s ease-out both; } @keyframes parts-focus-in { from { opacity:.42;transform:translateY(3px); } to { opacity:1;transform:none; } } }
+.parts-pick-result{width:min(100%,26rem);padding:.4rem .5rem;align-items:flex-start}
+.parts-pick-image{margin-top:.1rem}
+.parts-pick-calls{display:flex;flex-wrap:wrap;gap:0 .85rem}
+.parts-pick-calls a{display:inline-grid;align-items:center;min-height:2.75rem;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.parts-pick-calls a:is(:hover,:focus-visible){color:var(--red-on-black)}

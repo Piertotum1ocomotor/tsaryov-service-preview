@@ -1,5 +1,5 @@
 (() => {
-  const videos=[...document.querySelectorAll('.workshop-clip video[data-src]')];
+  const videos=[...document.querySelectorAll('.motion-media video[data-src]')];
   if(!videos.length||!('IntersectionObserver' in window))return;
   const still=matchMedia('(prefers-reduced-motion:reduce)');
   const visible=new Set();
@@ -15,14 +15,14 @@
     if(video.ended||video.error)return;
     video.muted=true;
     if(!video.hasAttribute('src'))video.src=video.dataset.src;
-    video.play().catch(()=>{if(video.error)delete video.dataset.ready;});
+    video.play().catch(()=>{delete video.dataset.ready;});
   }
   const observer=new IntersectionObserver(entries=>{
     for(const {target,intersectionRatio} of entries){
-      if(intersectionRatio>=.44)visible.add(target);else visible.delete(target);
+      if(intersectionRatio>=.55)visible.add(target);else visible.delete(target);
       sync(target);
     }
-  },{threshold:[0,.44]});
+  },{threshold:[0,.55]});
   for(const v of videos){
     v.addEventListener('playing',()=>{if(shouldPlay(v))v.dataset.ready='';else v.pause();});
     v.addEventListener('error',()=>{delete v.dataset.ready;});

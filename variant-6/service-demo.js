@@ -4,7 +4,7 @@
   const tabs=[...demo.querySelectorAll('[role=tab]')], panels=[...demo.querySelectorAll('.service-demo__panel')];
   if(tabs.length!==panels.length)return;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
-  const timeline=[2800,4300,3400];
+  const timeline=[1750,2850,2250];
   let index=0,stage=0,timer=0,gen=0,running=false,started=false;
   const data=panels.map(panel=>({panel,run:panel.querySelector('.service-demo__run'),status:panel.querySelector('[role=status]'),steps:[...panel.querySelectorAll('.service-demo__steps li')]}));
   function stop(){gen++;clearTimeout(timer);timer=0;running=false;}
@@ -20,7 +20,7 @@
     if(stage)status.textContent=steps[stage-1].querySelector('button').textContent;
   }
   function label(){
-    data[index].run.textContent=reduce.matches?'Следующий этап':running?'Остановить показ':started?'Смотреть заново':'Смотреть процесс';
+    data[index].run.textContent=reduce.matches?'Следующий этап':running?'Остановить показ':started?'Повторить этапы':'Показать этапы';
   }
   function play(){
     if(reduce.matches){render((stage%3)+1);return;}
@@ -39,7 +39,7 @@
     }
     timer=setTimeout(()=>advance(1),55);
   }
-  function pick(n, animate=false){
+  function pick(n){
     stop();index=n;started=false;
     tabs.forEach((tab,i)=>{
       const isCurrent=i===n;
@@ -47,10 +47,9 @@
       panels[i].hidden=!isCurrent;
     });
     render(0);label();
-    if(animate&&!reduce.matches)play();
   }
   tabs.forEach((tab,i)=>{
-    tab.addEventListener('click',()=>pick(i,true));
+    tab.addEventListener('click',()=>pick(i));
     tab.addEventListener('keydown',e=>{
       let next=i;
       if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;

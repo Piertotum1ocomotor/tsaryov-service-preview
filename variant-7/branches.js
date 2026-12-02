@@ -13,15 +13,43 @@
   const keys = Array.from(select.options, option => option.value);
   if (!keys.length || photos.size !== keys.length || panels.size !== keys.length ||
       !keys.every(key => photos.has(key) && panels.get(key)?.querySelector('[data-branch-call]'))) return;
+  const purposes = Array.from(section.querySelectorAll('input[name="contact-purpose"]'));
   function update() {
     const key = select.value;
     if (!photos.has(key) || !panels.has(key)) return;
     for (const [id, photo] of photos) photo.hidden = id !== key;
-    for (const [id, panel] of panels) panel.hidden = id !== key;
+    const purpose = purposes.find(input => input.checked)?.value === 'parts' ? 'parts' : 'repair';
+    for (const [id, panel] of panels) {
+      panel.hidden = id !== key;
+      for (const link of panel.querySelectorAll('[data-contact-mode]')) {
+        link.classList.toggle('is-priority', link.dataset.contactMode === purpose);
+      }
+      const source = panel.querySelector('[data-contact-mode="' + purpose + '"]');
+      const call = panel.querySelector('[data-branch-call]');
+      const addr = panel.querySelector('h3')?.textContent.trim();
+      if (source && call && addr) {
+        const text = purpose === 'parts' ? 'Позвонить по запчастям' : 'Позвонить для записи';
+        call.setAttribute('href', source.getAttribute('href'));
+        call.setAttribute('aria-label', text + ': ' + addr);
+        call.textContent = text;
+      }
+    }
   }
   update();
   picker.hidden = false;
   select.addEventListener('change', update);
+  for (const input of purposes) input.addEventListener('change', update);
+  for (const link of document.querySelectorAll('[data-pick-purpose="parts"]')) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const parts = purposes.find(input => input.value === 'parts');
+      if (parts) {
+        parts.checked = true;
+        update();
+      }
+    });
+  }
   window.addEventListener('pageshow', update);
   for (const link of document.querySelectorAll('[data-pick-branch]')) {
     link.addEventListener('click', event => {

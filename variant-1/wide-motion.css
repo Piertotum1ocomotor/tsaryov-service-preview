@@ -1,4 +1,3 @@
-/* Variant 1 interaction layer. The existing page and branch links work without JS. */
 .v1-visit-control[hidden],.v1-picker-hint[hidden],.v1-branch-picker[hidden],.v1-step-hidden {display:none}
 .v1-service-more{margin-top:.65rem}
 .v1-service-more summary,.v1-vin summary{color:var(--red-dark);font-size:.82rem;font-weight:700;cursor:pointer;line-height:1.37}
@@ -31,3 +30,20 @@
 @media(max-width:780px){.v1-stepped .visit-steps{min-height:7rem}}
 
 @media(max-width:780px){.v1-service-more summary,.v1-vin summary{display:list-item;min-height:44px;padding:.58rem 0}.v1-symptom-button{min-height:44px;width:100%}.v1-visit-buttons button,.v1-branch-picker button{min-height:44px}}
+
+.v1-service-quote{margin-top:.75rem}
+.v1-service-quote summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;padding:.45rem .65rem;border:1px solid #ead9d9;border-radius:.35rem;background:#faf5f4;list-style:none}
+.v1-service-quote summary::-webkit-details-marker{display:none}
+.v1-service-quote summary:focus-visible,.v1-service-quote a:focus-visible{outline:2px solid var(--red-dark);outline-offset:2px}
+.v1-quote-plus{position:relative;width:.7rem;height:.7rem;flex:none}
+.v1-quote-plus::before,.v1-quote-plus::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;background:currentColor}
+.v1-quote-plus::after{transform:rotate(90deg)}
+.v1-service-quote[open] .v1-quote-plus::after{opacity:0}
+.v1-quote-body{padding:.35rem .15rem 0;font-size:.84rem}
+.v1-quote-body dl{margin:0}
+.v1-quote-body dl div{display:grid;gap:.2rem}
+.v1-quote-body dt{line-height:1.35}
+.v1-quote-body dd{margin:0;font-weight:800}
+.v1-quote-body p{font-size:.8rem}
+.v1-quote-body a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--red-dark);text-decoration:underline;text-underline-offset:.18em}
+@media(prefers-reduced-motion:no-preference){.v1-service-quote[open] .v1-quote-body{animation:v1-detail-in .23s ease-out both}}

@@ -3,9 +3,9 @@
   if(!pick)return;
   const buttons=[...pick.querySelectorAll('button')], result=pick.querySelector('.parts-pick-result'), image=result.querySelector('svg'), info=result.querySelector('p');
   const details={
-    brakes:{crop:'1240 92 350 218',x:1440,y:245,rx:190,ry:240,text:'Тормозные диски. Подбираем детали тормозной системы по VIN.'},
-    filter:{crop:'820 225 290 188',x:959,y:355,rx:126,ry:145,text:'Масляный фильтр. Подбор зависит от двигателя и регламента ТО.'},
-    plugs:{crop:'1214 420 300 145',x:1357,y:495,rx:150,ry:66,text:'Свечи зажигания. Подбираем по двигателю автомобиля.'}
+    brakes:{crop:'1240 92 350 218',x:1440,y:245,rx:190,ry:240,text:'Тормозные диски: уточнить наличие по VIN'},
+    filter:{crop:'820 225 290 188',x:959,y:355,rx:126,ry:145,text:'Масляный фильтр: уточнить наличие по VIN'},
+    plugs:{crop:'1214 420 300 145',x:1357,y:495,rx:150,ry:66,text:'Свечи зажигания: уточнить наличие по VIN'}
   };
   const small=matchMedia('(max-width:45rem)');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');

@@ -14,128 +14,80 @@
   }
 
 
-  const mediaLink = document.querySelector("[data-repair-media]");
-  const viewer = document.querySelector("#repair-viewer");
-  if (mediaLink && viewer && typeof viewer.showModal === "function") {
-    const photo = viewer.querySelector("img");
-    const video = viewer.querySelector("video");
-    // Supply data-video-src only after a workshop clip is approved and available.
-    function usePhoto() {
-      video.hidden = true;
-      photo.hidden = false;
-      photo.src = mediaLink.href;
-    }
-    function approvedVideo() {
-      if (!mediaLink.dataset.videoSrc) return null;
-      try {
-        const source = new URL(mediaLink.dataset.videoSrc, location.href);
-        return source.origin === location.origin && /^https?:$/.test(source.protocol) ? source : null;
-      } catch {
-        return null;
-      }
-    }
-    mediaLink.addEventListener("click", event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      viewer.showModal();
-      const source = approvedVideo();
-      if (source) {
-        photo.hidden = true;
-        video.hidden = false;
-        video.src = source.href;
-        video.play().catch(() => { /* Native controls remain available. */ });
-      } else {
-        usePhoto();
-      }
-    });
-    video.addEventListener("error", () => {
-      if (viewer.open && !video.hidden) usePhoto();
-    });
-    viewer.addEventListener("close", () => {
-      video.pause();
-      if (video.hasAttribute("src")) {
-        video.removeAttribute("src");
-        video.load();
-      }
-      if (document.activeElement === document.body) mediaLink.focus();
-    });
-    viewer.addEventListener("click", event => {
-      if (event.target !== viewer) return;
-      const box = viewer.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
-    });
-  }
+  const rail = document.querySelector(".scene-index");
+  const track = document.querySelector(".scenes");
+  if (rail && track) {
+    const tabs = [...rail.querySelectorAll("a")];
+    const scenes = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+    if (scenes.every(Boolean)) {
+      let active = -1;
+      rail.setAttribute("role", "tablist");
+      tabs.forEach((tab, index) => {
+        tab.id = "chapter-" + (index + 1);
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", scenes[index].id);
+        scenes[index].setAttribute("role", "tabpanel");
+        scenes[index].setAttribute("aria-labelledby", tab.id);
+      });
+      track.dataset.chapters = "";
 
-  const inspection = document.querySelector("#inspection-stage");
-  if (inspection) {
-    const controls = document.querySelector(".inspection-controls");
-    const slider = controls.querySelector("input");
-    const button = controls.querySelector("button");
-    const status = controls.querySelector("[role=status]");
-    const title = inspection.querySelector(".inspection-readout strong");
-    const count = inspection.querySelector(".inspection-readout span");
-    const names = ["Двигатель", "Ходовая часть", "Тормозная система"];
-    const still = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-
-    function paint(value) {
-      const zone = value < 36 ? 0 : value < 65 ? 1 : 2;
-      inspection.style.setProperty("--beam", value + "%");
-      slider.value = value;
-      if (inspection.dataset.zone !== String(zone)) {
-        inspection.dataset.zone = zone;
-        title.textContent = names[zone];
-        count.textContent = "0" + (zone + 1) + " / 03";
-        slider.setAttribute("aria-valuetext", names[zone]);
+      function select(index, animate = true) {
+        if (index < 0 || active === index) return;
+        active = index;
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+          const scene = scenes[i];
+          scene.classList.remove("chapter-in");
+          scene.hidden = i !== index;
+        });
+        if (animate) scenes[index].classList.add("chapter-in");
       }
-    }
-    function stop() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      button.textContent = still.matches ? "Следующая зона" : "Запустить осмотр";
-    }
-    paint(Number(slider.value));
-    inspection.dataset.ready = "";
-    controls.hidden = false;
-    document.querySelector(".inspection-help").hidden = false;
-    stop();
-
-    slider.addEventListener("input", () => {
-      stop();
-      status.textContent = "";
-      paint(Number(slider.value));
-    });
-    button.addEventListener("click", () => {
-      if (frame) {
-        stop();
-        status.textContent = "Осмотр остановлен.";
-        return;
+      function update(index, focus = false) {
+        select(index);
+        if (location.hash !== tabs[index].hash) history.replaceState(null, "", tabs[index].hash);
+        if (focus) tabs[index].focus();
       }
-      status.textContent = "";
-      if (still.matches) {
-        const steps = [22, 51, 79];
-        const next = (Number(inspection.dataset.zone) + 1) % steps.length;
-        paint(steps[next]);
-        status.textContent = names[next];
-        return;
-      }
-      const start = performance.now();
-      button.textContent = "Остановить осмотр";
-      paint(7);
-      function sweep(now) {
-        if (still.matches) { stop(); return; }
-        const progress = Math.max(0, Math.min(1, (now - start) / 2250));
-        const eased = progress * progress * (3 - 2 * progress);
-        paint(Math.round(7 + 81 * eased));
-        if (progress < 1) frame = requestAnimationFrame(sweep);
-        else {
-          stop();
-          status.textContent = "Осмотр завершён. Свет можно перемещать шкалой.";
+      const fromHash = () => tabs.findIndex(tab => tab.hash === location.hash);
+      const initial = fromHash();
+      select(initial < 0 ? 0 : initial, false);
+      if(initial >= 0) requestAnimationFrame(() => scenes[initial].scrollIntoView({block:"start",behavior:"instant"}));
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          update(i);
+        });
+        tab.addEventListener("keydown", event => {
+          const key = event.key;
+          const next = key === "Home" ? 0 : key === "End" ? tabs.length-1 : key === "ArrowRight" ? (i+1)%tabs.length : key === "ArrowLeft" ? (i+tabs.length-1)%tabs.length : key === " " ? i : -1;
+          if(next < 0) return;
+          event.preventDefault();
+          update(next, true);
+        });
+      });
+      addEventListener("hashchange", () => {
+        const index = fromHash();
+        if(index >= 0) {
+          select(index);
+          scenes[index].scrollIntoView({block:"start"});
         }
-      }
-      frame = requestAnimationFrame(sweep);
-    });
-    still.addEventListener?.("change", () => { if (still.matches || !frame) stop(); });
+      });
+      let start;
+      track.addEventListener("touchstart", event => {
+        start = event.touches.length === 1 && event.target.closest(".scene-media") ? event.touches[0] : null;
+      }, {passive:true});
+      track.addEventListener("touchcancel", () => { start = null; }, {passive:true});
+      track.addEventListener("touchend", event => {
+        const end = event.changedTouches[0];
+        if (!start || !end) return;
+        const dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+        start=null;
+        if(Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy)*1.5) {
+          update((active + (dx<0 ? 1 : tabs.length-1)) % tabs.length);
+        }
+      }, {passive:true});
+    }
   }
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");

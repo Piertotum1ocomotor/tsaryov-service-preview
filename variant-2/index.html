@@ -7,9 +7,9 @@
   <meta name="description" content="Царёв Сервис в Самаре. Диагностика, техническое обслуживание и ремонт автомобилей. Услуги, цены и телефоны двух филиалов.">
   <title>Царёв Сервис — автосервис в Самаре</title>
   <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="dashboard-demo.css?v=1">
-  <script src="services.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="dashboard-demo.css?v=2">
+  <script src="services.js?v=4" defer></script>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
   <style>
@@ -20,7 +20,7 @@
   </style>
 </head>
 <body id="top">
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=footage" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=footage" aria-label="Вариант 2" aria-current="page">2</a></li><li><a href="../variant-3/?v=footage" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=footage" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=footage" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=footage" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=footage" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=detail" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=detail" aria-label="Вариант 2" aria-current="page">2</a></li><li><a href="../variant-3/?v=detail" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=detail" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=detail" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=detail" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=detail" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -115,27 +115,41 @@
     </section>
 
     <section class="shell service-lab dash-lab" aria-labelledby="dash-title">
-      <div class="lab-copy"><p class="lab-kicker">01 / Интерактивная панель</p><h2 id="dash-title">Что горит на панели?</h2><p>Выберите индикатор: покажем, с чего можно начать проверку. Это примеры, а не диагноз.</p></div>
+      <div class="lab-copy">
+        <h2 id="dash-title">Что горит на панели?</h2>
+        <p>Выберите значок. Точное значение и порядок действий проверьте в руководстве к вашему автомобилю.</p>
+      </div>
       <fieldset class="lab-console"><legend class="lab-vh">Индикатор автомобиля</legend>
-        <input class="lab-radio" type="radio" name="dash" id="dash-engine" checked><label for="dash-engine">Check Engine</label>
-<input class="lab-radio" type="radio" name="dash" id="dash-tyre"><label for="dash-tyre">Давление</label>
-<input class="lab-radio" type="radio" name="dash" id="dash-battery"><label for="dash-battery">Аккумулятор</label>
+        <input class="lab-radio" type="radio" name="dash" id="dash-engine" aria-describedby="dash-engine-note" checked><label for="dash-engine">Check Engine</label>
+        <input class="lab-radio" type="radio" name="dash" id="dash-tyre" aria-describedby="dash-tyre-note"><label for="dash-tyre">Давление в шинах</label>
+        <input class="lab-radio" type="radio" name="dash" id="dash-battery" aria-describedby="dash-battery-note"><label for="dash-battery">Зарядка</label>
         <div class="dash-scene" aria-hidden="true">
           <svg viewBox="0 0 340 155" class="dash-svg" fill="none">
-            <defs><radialGradient id="dash-surface" cx=".5" cy=".35" r=".85"><stop stop-color="#293344"/><stop offset="1" stop-color="#10151c"/></radialGradient></defs>
-            <rect x="1" y="1" width="338" height="153" rx="14" fill="url(#dash-surface)" stroke="#313d4d"/>
-            <path d="M59 112a56 56 0 1 1 104 0" stroke="#526073" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <defs><radialGradient id="dash-surface" cx=".45" cy=".22" r=".83"><stop stop-color="#333"/><stop offset="1" stop-color="#151515"/></radialGradient></defs>
+            <rect width="340" height="155" fill="url(#dash-surface)"/>
+            <path d="M59 112a56 56 0 1 1 104 0" stroke="#747474" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/>
             <path class="dash-arc" d="M59 112a56 56 0 1 1 104 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="100"/>
-            <path d="M83 114h56" stroke="#394655" stroke-width="2"/>
+            <path d="M83 114h56" stroke="#585858" stroke-width="2"/>
             <g class="dash-needle"><path d="M111 93V42" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="111" cy="93" r="6" fill="#fff"/></g>
-            <path d="M196 34v86" stroke="#485367"/>
+            <path d="M196 34v86" stroke="#585858"/>
             <g class="dash-icon dash-engine" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M213 65h11l7-8h32v9h15v-5h14v32h-14v-5h-13l-8 8h-26l-8-9h-10Zm28-8V47m-12 0h24m-40 30h-9m0-10v20"/></g>
             <g class="dash-icon dash-tyre" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M224 58q-13 21-5 36h12l2 4h38l2-4h12q8-15-5-36m-28 3v20m0 8v1"/></g>
             <g class="dash-icon dash-battery" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M217 63h70v32h-70zm7 0v-6h10v6m35 0v-6h10v6m-53 16h13m26 0h13m-6.5-6.5v13"/></g>
             <path class="dash-wave" d="M215 112h11l5-5 8 10 9-16 8 16 7-5h28" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" pathLength="100"/>
           </svg>
         </div>
-        <div class="lab-readout readout-engine"><strong>Считать ошибку</strong><p>Код ошибки помогает понять, в какой системе искать причину.</p></div><div class="lab-readout readout-tyre"><strong>Измерить давление</strong><p>Сравните результат со значением, указанным изготовителем автомобиля.</p></div><div class="lab-readout readout-battery"><strong>Проверить систему зарядки</strong><p>Индикатор не всегда означает, что пора менять аккумулятор.</p></div>
+        <div class="lab-readout readout-engine" id="dash-engine-note">
+          <strong>Check Engine: запишитесь на диагностику</strong>
+          <p>При записи скажите, лампа горит постоянно или мигает, когда загорелась и изменилось ли поведение машины. Если мигает, не откладывайте проверку и следуйте инструкции к автомобилю.</p>
+        </div>
+        <div class="lab-readout readout-tyre" id="dash-tyre-note">
+          <strong>Давление в шинах: проверьте манометром</strong>
+          <p>Проверьте все четыре колеса на холодных шинах. Норма указана на наклейке в проёме водительской двери или в руководстве.</p>
+        </div>
+        <div class="lab-readout readout-battery" id="dash-battery-note">
+          <strong>Зарядка: остановитесь в безопасном месте</strong>
+          <p>Если значок батареи не гаснет после запуска или загорелся на ходу, не продолжайте поездку без проверки. Сверьтесь с руководством и свяжитесь с сервисом.</p>
+        </div>
       </fieldset>
     </section>
 

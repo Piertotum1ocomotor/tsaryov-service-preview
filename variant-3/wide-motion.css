@@ -14,7 +14,6 @@
   @keyframes v3-open-in{from{opacity:.4;translate:0 4px}to{opacity:1;translate:0 0}}
 }
 
-/* Keep the headings and disclosure starts aligned per row, even with long service names. */
 #repairs .feature { display:flex; flex-direction:column; }
 #repairs .feature > p { min-height:4.05em; }
 #repairs .v3-direction-tips { margin-top:0; }
