@@ -9,11 +9,12 @@
 <meta name="description" content="Диагностика, техническое обслуживание, ремонт автомобилей и подбор запчастей. Два филиала «Царёв Сервис» в Самаре.">
 <link rel="icon" href="../variant-4/assets/brand-original.webp">
 <link rel="stylesheet" href="../preview-switcher.css?v=phone">
-<link rel="stylesheet" href="theme.css?v=layers">
+<link rel="stylesheet" href="theme.css?v=brake">
 <script defer src="branches.js?v=layers"></script>
+<script defer src="brake.js"></script>
 </head>
 <body>
-<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=touch" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=touch" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=touch" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=touch" aria-label="Вариант 7" aria-current="page">7</a></li></ul></nav>
+<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=workshop" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=workshop" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=workshop" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=workshop" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=workshop" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=workshop" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=workshop" aria-label="Вариант 7" aria-current="page">7</a></li></ul></nav>
 <a class="skip" href="#main">К содержанию</a>
 <header class="head" id="top">
   <div class="shell head-inner">
@@ -109,6 +110,60 @@
       <article id="maintenance"><img src="../variant-3/assets/maintenance.webp" width="680" height="360" alt="" loading="lazy"><div><small>02</small><h3>Техобслуживание</h3><p>Замена масла и фильтров, свечей, обслуживание кондиционера.</p><details class="service-detail"><summary>Что входит <span class="feature-icon" aria-hidden="true"></span></summary><ul><li>Плановое обслуживание по регламенту</li><li>Замена масла и свечей</li><li>Обслуживание и заправка кондиционера</li></ul><a href="#contacts">Выбрать филиал <span aria-hidden="true">→</span></a></details></div></article>
       <article id="repair"><img src="../variant-3/assets/repair.webp" width="680" height="360" alt="" loading="lazy"><div><small>03</small><h3>Ремонт</h3><p>Двигатель и ГРМ, подвеска, рулевое управление, тормоза.</p><details class="service-detail"><summary>Что входит <span class="feature-icon" aria-hidden="true"></span></summary><ul><li>Работы по двигателю и ремню ГРМ</li><li>Стойки стабилизатора, амортизаторы и рычаги</li><li>Тормозные колодки и диски</li></ul><a href="#contacts">Выбрать филиал <span aria-hidden="true">→</span></a></details></div></article>
       <article id="transmission"><img src="../variant-1/assets/engine.webp" width="768" height="1024" alt="" loading="lazy"><div><small>04</small><h3>Трансмиссия</h3><p>Диагностика и ремонт АКПП, вариатора и сцепления.</p><details class="service-detail"><summary>Что входит <span class="feature-icon" aria-hidden="true"></span></summary><ul><li>Диагностика и ремонт АКПП и вариатора</li><li>Ремонт и замена сцепления</li></ul><a href="#contacts">Выбрать филиал <span aria-hidden="true">→</span></a></details></div></article>
+    </div>
+  </div>
+</section>
+<section class="brake-lab dark" aria-labelledby="brake-title">
+  <div class="shell brake-layout">
+    <div class="brake-copy">
+      <p class="eyebrow">( Как это устроено )</p>
+      <h2 id="brake-title">Диск<br> и колодки</h2>
+      <p>При нажатии на педаль колодки прижимаются к диску с двух сторон. Трение замедляет его вращение.</p>
+    </div>
+    <figure class="brake-stage">
+      <svg viewBox="0 0 440 320" role="img" aria-labelledby="brake-img-title brake-img-desc">
+        <title id="brake-img-title">Тормозной диск и две колодки</title>
+        <desc id="brake-img-desc">Диск вращается. Красные колодки сближаются с обеих сторон, и диск останавливается.</desc>
+        <defs>
+          <linearGradient id="brake-steel" x2="1" y2="1"><stop stop-color="#f4e9d5"/><stop offset=".55" stop-color="#a89d8d"/><stop offset="1" stop-color="#635950"/></linearGradient>
+          <linearGradient id="brake-pad-tone" x2="1" y2="1"><stop stop-color="#ff674b"/><stop offset="1" stop-color="#a5291c"/></linearGradient>
+          <pattern id="brake-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" stroke="#928578" stroke-opacity=".16" fill="none"/></pattern>
+        </defs>
+        <rect width="440" height="320" rx="19" fill="url(#brake-grid)"/>
+        <path d="M220 36v240M79 155h282" stroke="#fae6d1" stroke-opacity=".25" stroke-dasharray="4 6"/>
+        <ellipse cx="220" cy="253" rx="126" ry="16" fill="#100b08" opacity=".5"/>
+        <g transform="translate(220 155) scale(.62 1)">
+          <g class="brake-disc">
+            <circle cx="0" cy="0" r="94" fill="#4e4740" stroke="#706256" stroke-width="6"/>
+            <circle cx="0" cy="0" r="88" fill="url(#brake-steel)" stroke="#d8cbb8" stroke-width="3"/>
+            <circle cx="0" cy="0" r="78" fill="none" stroke="#74675b" stroke-width="2" stroke-dasharray="5 8"/>
+            <circle cx="0" cy="0" r="62" fill="none" stroke="#493f36" stroke-width="3" stroke-dasharray="5 12"/>
+            <path d="M0 -66v-19M0 66v19M-66 0h-19M66 0h19" stroke="#3a322b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="42" fill="#443b34" stroke="#ccbca8" stroke-width="3"/>
+            <circle cx="0" cy="0" r="15" fill="#211a15" stroke="#807161" stroke-width="3"/>
+            <circle cx="0" cy="-29" r="4" fill="#ddc8af"/><circle cx="28" cy="-9" r="4" fill="#ddc8af"/><circle cx="17" cy="23" r="4" fill="#ddc8af"/><circle cx="-17" cy="23" r="4" fill="#ddc8af"/><circle cx="-28" cy="-9" r="4" fill="#ddc8af"/>
+          </g>
+        </g>
+        <g class="brake-left">
+          <path d="M79 102h48l17 16v74l-17 16H79l-16-18v-70z" fill="url(#brake-pad-tone)" stroke="#ff9479" stroke-width="3"/>
+          <rect x="130" y="121" width="16" height="68" rx="5" fill="#452d27"/><path d="M75 129h39m-42 13h30" stroke="#ffb39d" stroke-width="2" opacity=".7"/><circle cx="91" cy="174" r="9" fill="none" stroke="#fbc6b3" stroke-width="2"/>
+        </g>
+        <g class="brake-right">
+          <path d="M361 102h-48l-17 16v74l17 16h48l16-18v-70z" fill="url(#brake-pad-tone)" stroke="#ff9479" stroke-width="3"/>
+          <rect x="294" y="121" width="16" height="68" rx="5" fill="#452d27"/><path d="M365 129h-39m42 13h-30" stroke="#ffb39d" stroke-width="2" opacity=".7"/><circle cx="349" cy="174" r="9" fill="none" stroke="#fbc6b3" stroke-width="2"/>
+        </g>
+        <path d="M110 231v30H61m269-30v30h49" fill="none" stroke="#f69d87" stroke-width="1.6"/>
+        <text x="60" y="282">Колодка</text><text x="220" y="282" text-anchor="middle">Диск</text><text x="380" y="282" text-anchor="end">Колодка</text>
+      </svg>
+    </figure>
+    <div class="brake-action">
+      <div class="brake-controls" hidden>
+        <button type="button" class="pill red brake-play">Показать торможение</button>
+        <label for="brake-progress">Этап торможения</label>
+        <input type="range" id="brake-progress" min="0" max="100" value="0" step="1">
+        <div class="brake-ticks" aria-hidden="true"><span>Движение</span><span>Остановка</span></div>
+      </div>
+      <small>Упрощённая схема, вид диска и колодок в разрезе.</small>
     </div>
   </div>
 </section>

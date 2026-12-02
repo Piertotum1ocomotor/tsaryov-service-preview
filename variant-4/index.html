@@ -9,12 +9,13 @@
   <link rel="icon" href="assets/brand-original.webp" type="image/webp">
   <link rel="preload" href="assets/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="strut-demo.css?v=1">
   <script src="interactions.js?v=4" defer></script>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
 </head>
 <body>
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=touch" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=touch" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=touch" aria-label="Вариант 4" aria-current="page">4</a></li><li><a href="../variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=touch" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=workshop" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=workshop" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=workshop" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=workshop" aria-label="Вариант 4" aria-current="page">4</a></li><li><a href="../variant-5/?v=workshop" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=workshop" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=workshop" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header">
@@ -187,6 +188,30 @@
         <div class="parts-art">
           <img src="assets/parts-study.webp" width="1067" height="760" alt="" loading="lazy" decoding="async">
         </div>
+      </section>
+
+      <section class="shell section service-lab strut-lab" aria-labelledby="strut-title">
+        <div class="lab-copy"><p class="lab-kicker">02 / Схема узла</p><h2 id="strut-title">Как устроена стойка подвески</h2><p>Разложите стойку на детали или посмотрите, как подвеска сжимается на неровности. Схема условная.</p></div>
+        <fieldset class="lab-console"><legend class="lab-vh">Режим схемы стойки подвески</legend>
+          <input class="lab-radio" type="radio" name="strut" id="strut-whole" checked><label for="strut-whole">В сборе</label>
+          <input class="lab-radio" type="radio" name="strut" id="strut-layers"><label for="strut-layers">По деталям</label>
+          <input class="lab-radio" type="radio" name="strut" id="strut-motion"><label for="strut-motion">Сжатие</label>
+          <div class="strut-scene" aria-hidden="true">
+            <svg viewBox="0 0 340 190" class="strut-svg" fill="none">
+              <defs><pattern id="strut-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" stroke="#38353b" stroke-width=".55"/></pattern><linearGradient id="strut-steel" x2="1" y2="0"><stop stop-color="#57545b"/><stop offset=".46" stop-color="#cfccd0"/><stop offset="1" stop-color="#77737c"/></linearGradient></defs>
+              <rect width="340" height="190" fill="#18161b"/><rect width="340" height="190" fill="url(#strut-grid)"/>
+              <path class="strut-guides" d="M47 93h247M74 27v119m96-119v119m96-119v119" stroke="#b2a1ab" stroke-width="1" stroke-dasharray="4 5"/>
+              <g class="strut-unit strut-damper" stroke="#ded9de" stroke-width="1.4"><path class="strut-shaft" d="M165 38h10v70h-10z" fill="#c8c5cb"/><path d="M155 99h30v41l-6 12h-18l-6-12z" fill="url(#strut-steel)"/><path d="M161 147h18v14h-18z" fill="#524e57"/><circle cx="170" cy="155" r="3.4" fill="#1a181d"/><path d="M145 103h50M151 99h38" stroke-width="3" stroke-linecap="round"/></g>
+              <g class="strut-unit strut-spring"><path class="strut-coils" d="M153 47c24-8 41 1 30 7l-27 7c-22 5-17 14 4 13l21-5c20-5 23 4 7 9l-29 8c-22 6-15 13 6 11l28-7c14-4 13 4-6 12l-17 5" stroke="#ff4d68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <g class="strut-unit strut-mount" stroke="#ebe4e9" stroke-width="1.5"><path d="M144 31h52l-7 9h-38z" fill="#6c646d"/><ellipse cx="170" cy="29" rx="27" ry="7" fill="url(#strut-steel)"/><ellipse cx="170" cy="28" rx="8" ry="3.5" fill="#302b31"/><path d="M153 28v-5m34 5v-5" stroke-linecap="round"/></g>
+              <g class="strut-guides" fill="#dfd2da" font-family="monospace" font-size="10" text-anchor="middle"><text x="74" y="178">ПРУЖИНА</text><text x="170" y="178">АМОРТИЗАТОР</text><text x="266" y="178">ОПОРА</text></g>
+              <path class="strut-travel" d="M223 43v61m-5-5 5 5 5-5m-10-51 5-5 5 5" stroke="#ff7a91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="lab-readout readout-whole"><strong>Стойка в сборе</strong><p>Пружина, амортизатор и верхняя опора работают вместе.</p></div>
+          <div class="lab-readout readout-layers"><strong>Три части узла</strong><p>Пружина несёт нагрузку, амортизатор гасит колебания, опора соединяет стойку с кузовом.</p></div>
+          <div class="lab-readout readout-motion"><strong>Ход подвески</strong><p>На неровности пружина сжимается, а амортизатор замедляет движение.</p></div>
+        </fieldset>
       </section>
 
       <section class="shell section branches" id="branches" tabindex="-1" aria-labelledby="branches-title">

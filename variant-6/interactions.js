@@ -128,66 +128,6 @@
   });
   window.addEventListener('hashchange', () => revealTarget(location.hash));
 
-  const lift = document.querySelector('.lift-demo');
-  if (lift) {
-    const run = lift.querySelector('.lift-demo__run');
-    const status = lift.querySelector('[role="status"]');
-    const steps = [...lift.querySelectorAll('[data-lift-step]')];
-    let playing = false;
-    let staticRaised = false;
-    function liftStage(stage) {
-      lift.dataset.stage = stage;
-      steps.forEach(step => {
-        if (step.dataset.liftStep === stage) step.setAttribute('aria-current', 'step');
-        else step.removeAttribute('aria-current');
-      });
-    }
-    run.hidden = false;
-    function setLiftLabel() {
-      run.textContent = reduced.matches ? (staticRaised ? 'Скрыть зоны проверки' : 'Показать зоны проверки') : 'Показать осмотр';
-    }
-    setLiftLabel();
-    run.addEventListener('click', async () => {
-      if (playing) return;
-      if (reduced.matches) {
-        staticRaised = !staticRaised;
-        liftStage(staticRaised ? 'inspect' : 'rest');
-        setLiftLabel();
-        status.textContent = staticRaised ? 'Выделены зоны осмотра: подвеска, тормоза и днище.' : 'Зоны осмотра скрыты.';
-        return;
-      }
-      playing = true;
-      run.setAttribute('aria-disabled', 'true');
-      status.textContent = 'Начался показ осмотра.';
-      liftStage('rise');
-      try {
-        await delay(980);
-        if (!reduced.matches) {
-          liftStage('inspect');
-          await delay(1320);
-        }
-        if (!reduced.matches) {
-          liftStage('down');
-          await delay(980);
-        }
-      } finally {
-        staticRaised = reduced.matches;
-        liftStage(staticRaised ? 'inspect' : 'rest');
-        playing = false;
-        run.removeAttribute('aria-disabled');
-        if (staticRaised) setLiftLabel();
-        else run.textContent = 'Повторить осмотр';
-        status.textContent = 'Показ завершён. Проверяют подвеску, тормоза и днище.';
-      }
-    });
-    reduced.addEventListener?.('change', () => {
-      if (playing) return;
-      staticRaised = false;
-      liftStage('rest');
-      setLiftLabel();
-    });
-  }
-
   document.querySelectorAll('.branch-copy').forEach(button => {
     const branch = button.closest('article');
     const status = branch.querySelector('.branch-copy__status');

@@ -17,9 +17,11 @@
   <script defer src="variant-1/hotspots.js?v=touch2"></script>
   <link rel="stylesheet" href="variant-1/wide-motion.css?v=quiet">
   <script defer src="variant-1/wide-motion.js?v=quiet"></script>
+  <link rel="stylesheet" href="variant-1/oil-demo.css?v=demo1">
+  <script defer src="variant-1/oil-demo.js?v=demo1"></script>
 </head>
 <body>
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="variant-1/?v=polish" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="variant-3/?v=polish" aria-label="Вариант 3">3</a></li><li><a href="variant-4/?v=touch" aria-label="Вариант 4">4</a></li><li><a href="variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="variant-7/?v=touch" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="variant-1/?v=workshop" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="variant-2/?v=workshop" aria-label="Вариант 2">2</a></li><li><a href="variant-3/?v=workshop" aria-label="Вариант 3">3</a></li><li><a href="variant-4/?v=workshop" aria-label="Вариант 4">4</a></li><li><a href="variant-5/?v=workshop" aria-label="Вариант 5">5</a></li><li><a href="variant-6/?v=workshop" aria-label="Вариант 6">6</a></li><li><a href="variant-7/?v=workshop" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">К содержанию</a>
 
   <div class="page" id="top">
@@ -194,6 +196,51 @@
             </dl>
           </div>
         </details>
+        <div class="oil-demo" data-oil-stage="0" aria-labelledby="oil-demo-title">
+          <div class="oil-copy">
+            <p class="oil-kicker">Техобслуживание <span>01 / 03</span></p>
+            <h3 id="oil-demo-title">Как меняют масло</h3>
+            <p class="oil-deck">Схема показывает, что происходит между сливом старого масла и контрольной проверкой.</p>
+            <div class="oil-controls" hidden>
+              <button class="oil-play" type="button">Показать замену</button>
+              <div class="oil-stages" role="group" aria-label="Этапы замены масла">
+                <button type="button" data-step="1" aria-pressed="false">01 Слив</button>
+                <button type="button" data-step="2" aria-pressed="false">02 Фильтр</button>
+                <button type="button" data-step="3" aria-pressed="false">03 Заливка</button>
+              </div>
+            </div>
+          </div>
+          <figure class="oil-display">
+            <svg viewBox="0 0 440 260" role="img" aria-labelledby="oil-art-title">
+              <title id="oil-art-title">Схема масляного поддона, сливной ёмкости и фильтра</title>
+              <defs>
+                <clipPath id="oil-pan-clip"><path d="M132 118h142l-9 37q-2 9-13 9h-96q-11 0-13-9z"/></clipPath>
+                <clipPath id="oil-bin-clip"><path d="M134 221h137l-8 22H142z"/></clipPath>
+                <pattern id="oil-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0v18" fill="none" stroke="#e4e3e3"/></pattern>
+                <linearGradient id="oil-new-color" x2="0" y2="1"><stop stop-color="#e4a949"/><stop offset="1" stop-color="#a25a19"/></linearGradient>
+              </defs>
+              <rect width="440" height="260" fill="#f1f1f1"/><rect width="440" height="260" fill="url(#oil-grid)"/>
+              <g fill="none" stroke="#282728" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M149 113v-41h18v-9h27V52h46v11h28v10h9v40z" fill="#e9e8e7"/>
+                <path d="M161 83h99m-99 9h99m-99 9h99"/>
+                <path d="M184 52h16V37h24v15" fill="#f7f7f7"/><path d="M195 37h33" stroke-width="5"/>
+                <path d="M130 115h149m-147 3h142l-9 37q-2 9-13 9h-96q-11 0-13-9z" fill="#dedddd"/>
+                <path d="M274 99h30v11h-25" fill="#e9e8e7"/>
+                <path d="M133 218h139l-9 26H142z" fill="#d9d7d6"/><path d="M129 218h147"/>
+                <path d="M282 129v20m9-15h-9" stroke="#898486" stroke-width="1"/>
+              </g>
+              <g clip-path="url(#oil-pan-clip)"><rect class="oil-old" x="130" y="133" width="147" height="32" fill="#695147"/><rect class="oil-fresh" x="130" y="133" width="147" height="32" fill="url(#oil-new-color)"/></g>
+              <rect class="oil-bin" x="132" y="222" width="141" height="22" fill="#695147" clip-path="url(#oil-bin-clip)"/>
+              <g class="oil-stream" fill="none" stroke="#695147" stroke-linecap="round"><path d="M208 164c0 12-3 14-2 28v21" stroke-width="3"/><path d="M211 172v9" stroke-width="1.5"/></g>
+              <path class="oil-inlet" d="M211 19v31 M211 69v64" stroke="#c58228" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" fill="none"/>
+              <g class="oil-filter oil-used" fill="#d3cdcb" stroke="#3e3636" stroke-width="2"><rect x="302" y="95" width="33" height="41" rx="6"/><path d="M302 101h33m-25 7v17m8-17v17m8-17v17"/></g>
+              <g class="oil-filter oil-replacement" fill="#f6e3e2" stroke="#ba1825" stroke-width="2"><rect x="302" y="95" width="33" height="41" rx="6"/><path d="M302 101h33m-25 7v17m8-17v17m8-17v17"/></g>
+              <g class="oil-indicators" fill="none" stroke="#c91826" stroke-width="2"><path d="M190 180h-42v-9"/><circle cx="190" cy="180" r="3" fill="#c91826"/><path d="M346 115h27v-12"/><circle cx="346" cy="115" r="3" fill="#c91826"/><path d="M227 47h42v-8"/><circle cx="227" cy="47" r="3" fill="#c91826"/></g>
+            </svg>
+            <figcaption class="oil-description" aria-live="polite">Сначала сливают отработанное масло.</figcaption>
+            <noscript><p class="oil-static">Сливают отработанное масло, меняют фильтр, заливают новое масло и проверяют уровень.</p></noscript>
+          </figure>
+        </div>
       </section>
 
       <div class="visit-information frame">

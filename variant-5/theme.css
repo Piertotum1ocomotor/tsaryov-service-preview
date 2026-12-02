@@ -110,3 +110,34 @@ em{font-style:normal;font-weight:inherit}.hero-copy h1 em{color:#f1aa98;margin-l
 .parts-note{max-width:30rem;margin-top:1rem}
 .parts-note p{padding:0 1.5rem .75rem 0}
 @media(max-width:480px){.scene-index{margin-top:-.3rem}.scene-index a{padding-inline:.6rem}}
+
+/* An illustrative, touch-friendly inspection light; no media gate. */
+.inspection{padding-block:clamp(3rem,7vw,7rem)}
+.inspection-title{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;margin:1.6rem 0 1.4rem}
+.inspection-title>p{max-width:24rem;color:var(--muted);font-size:.9rem}
+.inspection-stage{position:relative;isolation:isolate;width:100%;min-width:0;min-height:11rem;aspect-ratio:2.6;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 62%,#3a2c2d,#19171b 58%,#111013 90%);border:1px solid #695256}
+.inspection-stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent calc(12.5% - 1px),#ed9b8423 calc(12.5% - 1px),#ed9b8423 12.5%);mask-image:linear-gradient(transparent,#0008 57%,#000)}
+.inspection-car{width:91%;max-width:67rem;position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);pointer-events:none;user-select:none}
+.inspection-car-base{filter:brightness(.66) saturate(.63)}
+.inspection-car-lit{filter:brightness(1.24) saturate(.88);clip-path:inset(0 clamp(0%,calc(100% - var(--beam) - 14%),100%) 0 clamp(0%,calc(var(--beam) - 14%),100%));mask-image:linear-gradient(90deg,transparent calc(var(--beam) - 15%),black var(--beam),transparent calc(var(--beam) + 15%))}
+.inspection-ray{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(var(--beam) - 13%),#f38d7033 calc(var(--beam) - 2%),#ffc3ac8f var(--beam),#f38d7022 calc(var(--beam) + 2%),transparent calc(var(--beam) + 13%));mix-blend-mode:screen}
+.inspection-markers{position:absolute;inset:0;pointer-events:none}
+.inspection-markers i{position:absolute;width:.54rem;height:.54rem;border:1px solid #eeb3a5;border-radius:100%;background:#262024;top:65%;left:21%;box-shadow:0 0 0 3px #151114bd}
+.inspection-markers i:nth-child(2){top:71%;left:51%}.inspection-markers i:nth-child(3){top:70%;left:79%}
+.inspection-stage[data-zone="0"] .inspection-markers i:nth-child(1),.inspection-stage[data-zone="1"] .inspection-markers i:nth-child(2),.inspection-stage[data-zone="2"] .inspection-markers i:nth-child(3){background:#ffd1c1;box-shadow:0 0 0 .23rem #f2806d6e,0 0 1.3rem #ff9169}
+.inspection-readout{position:absolute;top:.65rem;left:.75rem;display:flex;align-items:center;gap:.5rem;background:#211c20f0;padding:.2rem .53rem;border:1px solid #5d4a4c;font-size:clamp(.72rem,2.2vw,.84rem);white-space:nowrap}
+.inspection-readout span,.inspection-legend span{color:var(--red);font-variant-numeric:tabular-nums}
+.inspection-controls:not([hidden]){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.45rem clamp(.6rem,3vw,2rem);margin-top:.8rem}
+.inspection-controls label{display:flex;align-items:center;gap:.5rem;min-width:0;color:var(--muted);font-size:.75rem}
+.inspection-controls label span{flex:none}
+.inspection-controls input{width:100%;min-width:0;min-height:2.75rem;margin:0;accent-color:#f7927d;cursor:pointer}
+.inspection-controls :is(button,input):focus-visible{outline:2px solid #ffa98f;outline-offset:3px}
+.inspection-run{min-height:2.75rem;padding:.45rem .8rem;border:1px solid #b1887b;background:#322222;color:#fff;font:650 .85rem/1.2 var(--sans)}
+.inspection-run:hover{background:#53332e}
+.inspection-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.inspection-legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;list-style:none;padding:0;margin:.7rem 0 0;color:var(--muted);font-size:.78rem}
+.inspection-legend span{margin-right:.2rem;font-size:.69rem}
+.inspection-stage:not([data-ready]) :is(.inspection-car-lit,.inspection-ray,.inspection-markers,.inspection-readout){display:none}
+.inspection-stage:not([data-ready]) .inspection-car-base{filter:none}
+@media(max-width:560px){.inspection-title{margin-top:1rem}.inspection-stage{min-height:10.25rem;aspect-ratio:2.15}.inspection-controls:not([hidden]){grid-template-columns:minmax(0,1fr);gap:.05rem}.inspection-run{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.inspection-stage *{animation:none!important;transition:none!important}}

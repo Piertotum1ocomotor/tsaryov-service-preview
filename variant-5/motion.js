@@ -66,6 +66,78 @@
     });
   }
 
+  const inspection = document.querySelector("#inspection-stage");
+  if (inspection) {
+    const controls = document.querySelector(".inspection-controls");
+    const slider = controls.querySelector("input");
+    const button = controls.querySelector("button");
+    const status = controls.querySelector("[role=status]");
+    const title = inspection.querySelector(".inspection-readout strong");
+    const count = inspection.querySelector(".inspection-readout span");
+    const names = ["Двигатель", "Ходовая часть", "Тормозная система"];
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    function paint(value) {
+      const zone = value < 36 ? 0 : value < 65 ? 1 : 2;
+      inspection.style.setProperty("--beam", value + "%");
+      slider.value = value;
+      if (inspection.dataset.zone !== String(zone)) {
+        inspection.dataset.zone = zone;
+        title.textContent = names[zone];
+        count.textContent = "0" + (zone + 1) + " / 03";
+        slider.setAttribute("aria-valuetext", names[zone]);
+      }
+    }
+    function stop() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      button.textContent = still.matches ? "Следующая зона" : "Запустить осмотр";
+    }
+    paint(Number(slider.value));
+    inspection.dataset.ready = "";
+    controls.hidden = false;
+    document.querySelector(".inspection-help").hidden = false;
+    stop();
+
+    slider.addEventListener("input", () => {
+      stop();
+      status.textContent = "";
+      paint(Number(slider.value));
+    });
+    button.addEventListener("click", () => {
+      if (frame) {
+        stop();
+        status.textContent = "Осмотр остановлен.";
+        return;
+      }
+      status.textContent = "";
+      if (still.matches) {
+        const steps = [22, 51, 79];
+        const next = (Number(inspection.dataset.zone) + 1) % steps.length;
+        paint(steps[next]);
+        status.textContent = names[next];
+        return;
+      }
+      const start = performance.now();
+      button.textContent = "Остановить осмотр";
+      paint(7);
+      function sweep(now) {
+        if (still.matches) { stop(); return; }
+        const progress = Math.max(0, Math.min(1, (now - start) / 2250));
+        const eased = progress * progress * (3 - 2 * progress);
+        paint(Math.round(7 + 81 * eased));
+        if (progress < 1) frame = requestAnimationFrame(sweep);
+        else {
+          stop();
+          status.textContent = "Осмотр завершён. Свет можно перемещать шкалой.";
+        }
+      }
+      frame = requestAnimationFrame(sweep);
+    });
+    still.addEventListener?.("change", () => { if (still.matches || !frame) stop(); });
+  }
+
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   if (reduced.matches || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("motion");

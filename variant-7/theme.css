@@ -157,3 +157,26 @@ details[open]>summary .feature-icon::before{content:"−"}
 .service-detail a{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:730}
 .service-grid article:target{outline:2px solid var(--redtext);outline-offset:3px}
 @media(max-width:690px){.hero-branches{width:min(100%,345px)}.hero-branches>.hero-card{grid-template-columns:30% minmax(0,1fr) auto}}
+
+/* Interactive brake cutaway. */
+.brake-lab{padding:clamp(36px,6vw,81px) 0;border-top:4px solid var(--red);background:#242825}
+.brake-layout{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:clamp(25px,6vw,80px);align-items:center}
+.brake-copy h2{font-size:clamp(2.45rem,6.6vw,6rem);color:var(--paper)}
+.brake-copy>p:not(.eyebrow){color:#eee5d9;max-width:38ch;margin:16px 0 18px}
+.brake-copy>small{display:block;margin-top:16px;color:#e6d5c3;font-size:.78rem}
+.brake-stage{margin:0;border:1px solid #887a6b;border-radius:20px;overflow:hidden;min-width:0;background:radial-gradient(ellipse at 50% 46%,#49382f 0,#26221d 72%)}
+.brake-stage svg{display:block;width:100%;height:auto;color:#e9d9c7}
+.brake-stage text{font:700 16px Onest,Arial,sans-serif;fill:#f3e3d0}
+.brake-controls{display:grid;grid-template-columns:1fr;gap:3px;width:min(100%,22rem);margin-top:16px}
+.brake-controls[hidden]{display:none}
+.brake-controls button{justify-self:start;font-family:inherit;cursor:pointer;margin-bottom:7px}
+.brake-controls label{font-size:.88rem;font-weight:730}
+.brake-controls input{margin:0;width:100%;min-height:44px;accent-color:#fb795f;cursor:ew-resize}
+.brake-controls :is(button,input):focus-visible{outline:2px solid #ff9e86;outline-offset:4px}
+.brake-ticks{display:flex;justify-content:space-between;font-size:.72rem;color:#e6d5c3;margin-top:-7px}
+@media(max-width:690px){.brake-layout{grid-template-columns:minmax(0,1fr)}.brake-copy h2 br{display:none}.brake-copy h2 br::after{content:" "}.brake-copy h2{overflow-wrap:anywhere}.brake-copy>p:not(.eyebrow){margin-top:12px}.brake-stage{max-width:490px;width:100%;justify-self:center}}
+
+.brake-copy>small,.brake-action>small{display:block;margin-top:16px;color:#e6d5c3;font-size:.78rem}
+.brake-layout{column-gap:clamp(25px,6vw,80px);row-gap:10px}
+@media(min-width:691px){.brake-copy{grid-column:1;align-self:end}.brake-stage{grid-column:2;grid-row:1/3}.brake-action{grid-column:1;align-self:start}}
+@media(max-width:690px){.brake-controls{margin-top:3px}.brake-action>small{margin-top:10px}}

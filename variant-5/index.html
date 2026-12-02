@@ -8,12 +8,12 @@
 <meta name="description" content="Царёв Сервис, Самара. Диагностика, техобслуживание, ремонт и подбор запчастей. Два филиала, запись по телефону.">
 <title>Царёв Сервис — автосервис в Самаре</title>
 <link rel="icon" href="../variant-4/assets/brand-original.webp">
-<link rel="stylesheet" href="theme.css?v=interaction">
+<link rel="stylesheet" href="theme.css?v=workshop2">
 <link rel="stylesheet" href="../preview-switcher.css?v=phone">
-<script defer src="motion.js?v=media"></script>
+<script defer src="motion.js?v=sweep"></script>
 </head>
 <body>
-<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=touch" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=touch" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=touch" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=touch" aria-label="Вариант 5" aria-current="page">5</a></li><li><a href="../variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=touch" aria-label="Вариант 7">7</a></li></ul></nav>
+<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=workshop" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=workshop" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=workshop" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=workshop" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=workshop" aria-label="Вариант 5" aria-current="page">5</a></li><li><a href="../variant-6/?v=workshop" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=workshop" aria-label="Вариант 7">7</a></li></ul></nav>
 <a class="skip" href="#main">К содержанию</a>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -63,6 +63,24 @@
       <div class="scene-copy" data-reveal><p class="eyebrow">03 / Ремонт</p><h3>Восстановить работу</h3><p>Двигатель, ходовая часть, тормозная система, АКПП и сцепление. Список работ, сроки и стоимость согласовываем после осмотра.</p><a class="line-link" href="#branches">Запись на ремонт <span aria-hidden="true"></span></a></div>
     </article>
   </div>
+</section>
+
+<section class="inspection frame" aria-labelledby="inspection-title">
+  <div class="section-top"><span class="eyebrow"><span class="signal" aria-hidden="true"></span> Экспозиция / Осмотр</span><span class="section-index">Интерактивная схема</span></div>
+  <div class="inspection-title"><h2 class="display" id="inspection-title">Авто <em>в деталях</em></h2><p><span class="inspection-help" hidden>Коснитесь кнопки или проведите пальцем по шкале, чтобы направить свет. </span>Это иллюстрация процесса, не съёмка ремонта.</p></div>
+  <div class="inspection-stage" id="inspection-stage" style="--beam:23%">
+    <img class="inspection-car inspection-car-base" src="../variant-4/assets/hero-cutout.webp" alt="Иллюстрация автомобиля, вид спереди и сбоку" loading="lazy" decoding="async">
+    <img class="inspection-car inspection-car-lit" src="../variant-4/assets/hero-cutout.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <div class="inspection-ray" aria-hidden="true"></div>
+    <div class="inspection-markers" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="inspection-readout" aria-hidden="true"><span>01 / 03</span><strong>Двигатель</strong></p>
+  </div>
+  <div class="inspection-controls" hidden>
+    <button class="inspection-run" type="button" aria-controls="inspection-stage">Запустить осмотр</button>
+    <label for="inspection-slider"><span>Положение света</span><input id="inspection-slider" aria-controls="inspection-stage" type="range" min="0" max="100" step="1" value="23" aria-valuetext="Двигатель"></label>
+    <span class="inspection-status" role="status"></span>
+  </div>
+  <ul class="inspection-legend" aria-label="Зоны осмотра"><li><span>01</span> Двигатель</li><li><span>02</span> Ходовая часть</li><li><span>03</span> Тормозная система</li></ul>
 </section>
 
 <section class="guide frame" aria-labelledby="guide-title">
