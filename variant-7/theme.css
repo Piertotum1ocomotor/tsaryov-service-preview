@@ -131,3 +131,29 @@ footer{overflow:hidden}
 .contacts-box article[hidden]+article:not([hidden]){border-top:0;margin-top:0;padding-top:0}
 .contacts-box .branch-call{display:inline-flex;min-height:44px;border:0;justify-content:center;color:#fff;margin-top:13px}
 @media(min-width:691px) and (max-width:900px){.contact-grid .contact-intro{grid-column:1/-1}.contact-grid .branch-photos{align-self:start}}
+
+/* Quick branch access, symptom guidance and expandable service scope. */
+.feature-icon{width:1.6rem;height:1.6rem;display:grid;place-items:center;flex:none;border:1px solid currentColor;border-radius:50%;line-height:1;font-size:1.1rem;font-weight:560}
+.feature-icon::before{content:"+"}
+details[open]>summary .feature-icon::before{content:"−"}
+.hero-branches{position:relative;width:100%;color:var(--ink);background:var(--paper);border-radius:16px}
+.hero-branches>.hero-card{width:100%;grid-template-columns:35% minmax(0,1fr) auto;cursor:pointer;list-style:none}
+.hero-card::-webkit-details-marker,.symptom-reveals summary::-webkit-details-marker,.service-detail summary::-webkit-details-marker{display:none}
+.hero-branches .feature-icon{color:var(--redtext)}
+.hero-branch-list{list-style:none;padding:0 12px 9px;margin:0}
+.hero-branch-list a{border-top:1px solid #ded6cc;display:flex;justify-content:space-between;align-items:center;min-height:42px;gap:10px;font-size:.79rem;font-weight:670}
+.hero-branch-list a:hover,.service-detail a:hover{color:var(--redtext)}
+.hero-branch-list a span{color:var(--redtext)}
+.symptom-reveals li{border-bottom:1px solid #666862}
+.symptom-reveals summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 9px;font-weight:650}
+.symptom-reveals summary:hover,.symptom-reveals details[open] summary{color:#ff897a}
+.symptom-answer{padding:0 9px 11px;color:#e9e1d7;font-size:.86rem}
+.symptom-answer a{display:inline-flex;justify-content:flex-start;border:0;gap:10px;padding:4px 0;min-height:40px;color:#ffb6aa}
+.service-detail{margin-top:10px;border-top:1px solid #d0c5b7;color:var(--ink);font-size:.82rem}
+.service-detail summary{display:flex;justify-content:space-between;align-items:center;gap:7px;list-style:none;cursor:pointer;font-weight:740;min-height:44px;padding:5px 0}
+.service-detail summary:hover,.service-detail[open] summary{color:var(--redtext)}
+.service-detail ul{padding:0 0 0 1em;margin:2px 0 7px;color:var(--muted)}
+.service-detail li+li{margin-top:4px}
+.service-detail a{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:730}
+.service-grid article:target{outline:2px solid var(--redtext);outline-offset:3px}
+@media(max-width:690px){.hero-branches{width:min(100%,345px)}.hero-branches>.hero-card{grid-template-columns:30% minmax(0,1fr) auto}}

@@ -8,13 +8,13 @@
   <title>Царёв Сервис — автосервис в Самаре</title>
   <link rel="icon" href="assets/brand-original.webp" type="image/webp">
   <link rel="preload" href="assets/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="interactions.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="interactions.js?v=4" defer></script>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
 </head>
 <body>
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=interactive" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=interactive" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=interactive" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=interactive" aria-label="Вариант 4" aria-current="page">4</a></li><li><a href="../variant-5/?v=interactive" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=interactive" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=interactive" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=touch" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=touch" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=touch" aria-label="Вариант 4" aria-current="page">4</a></li><li><a href="../variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=touch" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header">
@@ -58,6 +58,7 @@
         <div class="hero-action">
           <p>Диагностика, техобслуживание и ремонт автомобилей</p>
           <a class="button button--accent" href="#branches">Выбрать филиал</a>
+          <a class="hero-visit-link" href="#visit">Как проходит визит <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -203,6 +204,7 @@
             </figure>
             <div class="branch-body">
               <h3 id="stara-title">Ул. Стара-Загора, 168Б</h3>
+              <button class="branch-copy-address" type="button" hidden>Скопировать адрес</button><span class="branch-copy-message" role="status"></span>
               <dl class="contacts">
                 <div><dt>Запись · Михаил</dt><dd><a href="tel:+79272616363">+7 927 261-63-63</a></dd></div>
                 <div><dt>Запчасти · Евгений</dt><dd><a id="stara-parts" href="tel:+79023785533">+7 902 378-55-33</a></dd></div>
@@ -216,6 +218,7 @@
             </figure>
             <div class="branch-body">
               <h3 id="tashkent-title">Ташкентский переулок, 68</h3>
+              <button class="branch-copy-address" type="button" hidden>Скопировать адрес</button><span class="branch-copy-message" role="status"></span>
               <dl class="contacts">
                 <div><dt>Запись · Дмитрий</dt><dd><a href="tel:+79270114411">+7 927 011-44-11</a></dd></div>
                 <div><dt>Запчасти · Роман</dt><dd><a id="tashkent-parts" href="tel:+79270116611">+7 927 011-66-11</a></dd></div>

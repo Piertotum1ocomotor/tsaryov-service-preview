@@ -9,11 +9,11 @@
 <meta name="description" content="Диагностика, техническое обслуживание, ремонт автомобилей и подбор запчастей. Два филиала «Царёв Сервис» в Самаре.">
 <link rel="icon" href="../variant-4/assets/brand-original.webp">
 <link rel="stylesheet" href="../preview-switcher.css?v=phone">
-<link rel="stylesheet" href="theme.css?v=branches">
-<script defer src="branches.js"></script>
+<link rel="stylesheet" href="theme.css?v=layers">
+<script defer src="branches.js?v=layers"></script>
 </head>
 <body>
-<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=interactive" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=interactive" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=interactive" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=interactive" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=interactive" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=interactive" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=interactive" aria-label="Вариант 7" aria-current="page">7</a></li></ul></nav>
+<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=touch" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=touch" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=touch" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=touch" aria-label="Вариант 7" aria-current="page">7</a></li></ul></nav>
 <a class="skip" href="#main">К содержанию</a>
 <header class="head" id="top">
   <div class="shell head-inner">
@@ -36,10 +36,17 @@
         <p>Диагностика, техническое обслуживание и ремонт автомобилей. Два филиала, запись по телефону.</p>
         <div class="actions"><a class="pill red" href="#contacts">Выбрать филиал</a><a class="pill outline" href="#services">Смотреть услуги</a></div>
       </div>
-      <a class="hero-card" href="#contacts">
-        <img src="../variant-4/assets/tashkent-service.webp" width="1000" height="750" alt="">
-        <span><small>Стара-Загора и Ташкентский</small><strong>Два филиала</strong><span>Пн–Пт, 9:00–19:00</span></span>
-      </a>
+      <details class="hero-branches">
+        <summary class="hero-card">
+          <img src="../variant-4/assets/tashkent-service.webp" width="1000" height="750" alt="">
+          <span><small>Стара-Загора и Ташкентский</small><strong>Два филиала</strong><span>Пн–Пт, 9:00–19:00</span></span>
+          <span class="feature-icon" aria-hidden="true"></span>
+        </summary>
+        <ul class="hero-branch-list">
+          <li><a href="#contacts" data-pick-branch="stara">Ул. Стара-Загора, 168Б <span aria-hidden="true">→</span></a></li>
+          <li><a href="#contacts" data-pick-branch="tashkent">Ташкентский переулок, 68 <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
@@ -80,11 +87,11 @@
         <img src="../variant-1/assets/chassis.webp" width="576" height="1024" alt="" loading="lazy">
         <img src="../variant-2/assets/interior.webp" width="1024" height="511" alt="" loading="lazy">
       </div>
-      <ul class="line-links">
-        <li><a href="#diagnostics"><span>Горит Check Engine</span><span aria-hidden="true">→</span></a></li>
-        <li><a href="#repair"><span>Стук или вибрация на ходу</span><span aria-hidden="true">→</span></a></li>
-        <li><a href="#transmission"><span>Рывки при переключении</span><span aria-hidden="true">→</span></a></li>
-        <li><a href="#maintenance"><span>Подошёл срок ТО</span><span aria-hidden="true">→</span></a></li>
+      <ul class="line-links symptom-reveals">
+        <li><details><summary>Горит Check Engine<span class="feature-icon" aria-hidden="true"></span></summary><div class="symptom-answer"><p>Расскажите, когда загорелся индикатор и менялась ли работа двигателя.</p><a href="#diagnostics">Диагностика двигателя <span aria-hidden="true">→</span></a></div></details></li>
+        <li><details><summary>Стук или вибрация на ходу<span class="feature-icon" aria-hidden="true"></span></summary><div class="symptom-answer"><p>Уточните, когда проявляется симптом: при разгоне, торможении или на неровностях.</p><a href="#repair">Осмотр ходовой части <span aria-hidden="true">→</span></a></div></details></li>
+        <li><details><summary>Рывки при переключении<span class="feature-icon" aria-hidden="true"></span></summary><div class="symptom-answer"><p>Назовите тип коробки и опишите, когда возникают рывки.</p><a href="#transmission">Диагностика коробки передач <span aria-hidden="true">→</span></a></div></details></li>
+        <li><details><summary>Подошёл срок ТО<span class="feature-icon" aria-hidden="true"></span></summary><div class="symptom-answer"><p>При записи назовите пробег и, если знаете, что делали на прошлом ТО.</p><a href="#maintenance">Плановое обслуживание <span aria-hidden="true">→</span></a></div></details></li>
       </ul>
     </div>
   </div>
@@ -98,10 +105,10 @@
       <a class="pill red" href="#contacts">Записаться <span aria-hidden="true">→</span></a>
     </div>
     <div class="service-grid">
-      <article id="diagnostics"><img src="../variant-3/assets/diagnostics.webp" width="680" height="360" alt="" loading="lazy"><div><small>01</small><h3>Диагностика</h3><p>Проверяем двигатель, ходовую, тормоза и рулевое управление.</p></div></article>
-      <article id="maintenance"><img src="../variant-3/assets/maintenance.webp" width="680" height="360" alt="" loading="lazy"><div><small>02</small><h3>Техобслуживание</h3><p>Замена масла и фильтров, свечей, обслуживание кондиционера.</p></div></article>
-      <article id="repair"><img src="../variant-3/assets/repair.webp" width="680" height="360" alt="" loading="lazy"><div><small>03</small><h3>Ремонт</h3><p>Двигатель и ГРМ, подвеска, рулевое управление, тормоза.</p></div></article>
-      <article id="transmission"><img src="../variant-1/assets/engine.webp" width="768" height="1024" alt="" loading="lazy"><div><small>04</small><h3>Трансмиссия</h3><p>Диагностика и ремонт АКПП, вариатора и сцепления.</p></div></article>
+      <article id="diagnostics"><img src="../variant-3/assets/diagnostics.webp" width="680" height="360" alt="" loading="lazy"><div><small>01</small><h3>Диагностика</h3><p>Проверяем двигатель, ходовую, тормоза и рулевое управление.</p><details class="service-detail"><summary>Что входит <span class="feature-icon" aria-hidden="true"></span></summary><ul><li>Подвеска, рулевое управление и тормоза</li><li>Диагностика двигателя, если горит Check Engine</li><li>Проверка герметичности кондиционера</li></ul><a href="#contacts">Выбрать филиал <span aria-hidden="true">→</span></a></details></div></article>
+      <article id="maintenance"><img src="../variant-3/assets/maintenance.webp" width="680" height="360" alt="" loading="lazy"><div><small>02</small><h3>Техобслуживание</h3><p>Замена масла и фильтров, свечей, обслуживание кондиционера.</p><details class="service-detail"><summary>Что входит <span class="feature-icon" aria-hidden="true"></span></summary><ul><li>Плановое обслуживание по регламенту</li><li>Замена масла и свечей</li><li>Обслуживание и заправка кондиционера</li></ul><a href="#contacts">Выбрать филиал <span aria-hidden="true">→</span></a></details></div></article>
+      <article id="repair"><img src="../variant-3/assets/repair.webp" width="680" height="360" alt="" loading="lazy"><div><small>03</small><h3>Ремонт</h3><p>Двигатель и ГРМ, подвеска, рулевое управление, тормоза.</p><details class="service-detail"><summary>Что входит <span class="feature-icon" aria-hidden="true"></span></summary><ul><li>Работы по двигателю и ремню ГРМ</li><li>Стойки стабилизатора, амортизаторы и рычаги</li><li>Тормозные колодки и диски</li></ul><a href="#contacts">Выбрать филиал <span aria-hidden="true">→</span></a></details></div></article>
+      <article id="transmission"><img src="../variant-1/assets/engine.webp" width="768" height="1024" alt="" loading="lazy"><div><small>04</small><h3>Трансмиссия</h3><p>Диагностика и ремонт АКПП, вариатора и сцепления.</p><details class="service-detail"><summary>Что входит <span class="feature-icon" aria-hidden="true"></span></summary><ul><li>Диагностика и ремонт АКПП и вариатора</li><li>Ремонт и замена сцепления</li></ul><a href="#contacts">Выбрать филиал <span aria-hidden="true">→</span></a></details></div></article>
     </div>
   </div>
 </section>

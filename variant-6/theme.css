@@ -39,3 +39,17 @@
 .lift-demo[data-stage="inspect"] .lift-demo__inspection{opacity:1}
 @media(max-width:690px){.lift-demo{grid-template-columns:1fr}.lift-demo__art svg{max-width:470px}}
 @media(prefers-reduced-motion:reduce){.lift-demo__carrier,.lift-demo__inspection{transition:none!important}}
+
+/* Task-focused interactions throughout variant six. */
+.work-tip{border-top:1px solid #e8e8e8;margin:.65rem 0 .3rem;padding-top:.15rem;color:#3c3c3c}
+.work-tip summary,.vin-guide summary{font-weight:760;line-height:1.3;cursor:pointer;padding:.43rem .1rem;min-height:40px}
+.work-tip summary{font-size:.76rem}
+.work-tip summary::marker,.vin-guide summary::marker{color:var(--deep-red)}
+.work-tip p{padding:.14rem .1rem .5rem}
+.vin-guide{width:min(100%,25rem);margin:.3rem auto .8rem;text-align:left;padding:0 .6rem;background:#ffffffc7;border:1px solid #d9d9d9}
+.vin-guide summary{font-size:.81rem}
+.parts-copy .vin-guide p{margin:0 0 .58rem;max-width:none}
+.branch-copy{margin:.58rem 0 .1rem;background:#fff;color:#98141d;border:1px solid #d8d8d8;min-height:44px;padding:.35rem .65rem;font-size:.76rem;font-weight:760;text-align:left}
+.branch-copy:hover,.branch-copy[data-copied]{border-color:var(--deep-red);background:#fff2f3}
+.branch-copy__manual{display:block;margin:.4rem 0;font-size:.78rem;color:#434343;user-select:all}
+@media(max-width:520px){.vin-guide summary{font-size:.76rem}.work-tip summary{font-size:.72rem}}

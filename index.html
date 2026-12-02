@@ -13,11 +13,13 @@
   <link rel="stylesheet" href="preview-switcher.css?v=phone">
   <link rel="stylesheet" href="variant-1/motion.css?v=lights3">
   <script defer src="variant-1/motion.js?v=lights3"></script>
-  <link rel="stylesheet" href="variant-1/hotspots.css?v=1">
-  <script defer src="variant-1/hotspots.js?v=1"></script>
+  <link rel="stylesheet" href="variant-1/hotspots.css?v=touch2">
+  <script defer src="variant-1/hotspots.js?v=touch2"></script>
+  <link rel="stylesheet" href="variant-1/wide-motion.css?v=1">
+  <script defer src="variant-1/wide-motion.js?v=1"></script>
 </head>
 <body>
-  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="variant-1/?v=interactive" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="variant-2/?v=interactive" aria-label="Вариант 2">2</a></li><li><a href="variant-3/?v=interactive" aria-label="Вариант 3">3</a></li><li><a href="variant-4/?v=interactive" aria-label="Вариант 4">4</a></li><li><a href="variant-5/?v=interactive" aria-label="Вариант 5">5</a></li><li><a href="variant-6/?v=interactive" aria-label="Вариант 6">6</a></li><li><a href="variant-7/?v=interactive" aria-label="Вариант 7">7</a></li></ul></nav>
+  <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="variant-1/?v=touch" aria-label="Вариант 1" aria-current="page">1</a></li><li><a href="variant-2/?v=touch" aria-label="Вариант 2">2</a></li><li><a href="variant-3/?v=touch" aria-label="Вариант 3">3</a></li><li><a href="variant-4/?v=touch" aria-label="Вариант 4">4</a></li><li><a href="variant-5/?v=touch" aria-label="Вариант 5">5</a></li><li><a href="variant-6/?v=touch" aria-label="Вариант 6">6</a></li><li><a href="variant-7/?v=touch" aria-label="Вариант 7">7</a></li></ul></nav>
   <a class="skip-link" href="#main">К содержанию</a>
 
   <div class="page" id="top">
@@ -72,17 +74,31 @@
             </g>
           </svg>
           <div class="v1-hotspots" hidden>
+            <span class="v1-hotspot-hint" aria-hidden="true">Нажмите на точки</span>
             <div class="v1-hotspot v1-hotspot--hood">
-              <button type="button" aria-label="Что проверяют под капотом" aria-controls="v1-hood-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
+              <button type="button" aria-label="Под капотом: что проверяют" aria-controls="v1-hood-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
               <div class="v1-hotspot-note" id="v1-hood-note" hidden><strong>Под капотом</strong><p>Проверяем двигатель и выясняем, почему загорелся Check Engine или пропала тяга.</p><a href="#services">К услугам сервиса</a></div>
             </div>
+            <div class="v1-hotspot v1-hotspot--light">
+              <button type="button" aria-label="Передняя оптика: что проверяют" aria-controls="v1-light-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
+              <div class="v1-hotspot-note" id="v1-light-note" hidden><strong>Передняя оптика</strong><p>Если фара не включается, мерцает или запотевает, при записи уточните, с какой стороны и когда это заметно.</p><a href="#services">К услугам сервиса</a></div>
+            </div>
+            <div class="v1-hotspot v1-hotspot--grille">
+              <button type="button" aria-label="Кондиционер: что проверяют" aria-controls="v1-grille-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
+              <div class="v1-hotspot-note" id="v1-grille-note" hidden><strong>Кондиционер</strong><p>Если салон плохо охлаждается, начнём с проверки системы кондиционирования.</p><a href="#services">К услугам сервиса</a></div>
+            </div>
             <div class="v1-hotspot v1-hotspot--wheel">
-              <button type="button" aria-label="Что проверяют у колеса" aria-controls="v1-wheel-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
-              <div class="v1-hotspot-note" id="v1-wheel-note" hidden><strong>У переднего колеса</strong><p>Осматриваем тормозные диски, колодки и подвеску. Ищем причину стука или вибрации.</p><a href="#services">К услугам сервиса</a></div>
+              <button type="button" aria-label="Передние тормоза: что проверяют" aria-controls="v1-wheel-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
+              <div class="v1-hotspot-note" id="v1-wheel-note" hidden><strong>Передние тормоза</strong><p>Осматриваем диски и колодки. Расскажите, если шум или вибрация появляются при торможении.</p><a href="#services">К услугам сервиса</a></div>
+            </div>
+            <div class="v1-hotspot v1-hotspot--rear">
+              <button type="button" aria-label="Задняя подвеска: что проверяют" aria-controls="v1-rear-note" aria-expanded="false"><span aria-hidden="true">+</span></button>
+              <div class="v1-hotspot-note" id="v1-rear-note" hidden><strong>Задняя подвеска</strong><p>Проверяем ходовую. Уточните, слышен ли стук на мелких неровностях или при повороте.</p><a href="#services">К услугам сервиса</a></div>
             </div>
           </div>
         </div>
 
+        <div class="v1-mobile-notes"></div>
         <ul class="hero-facts" aria-label="Кратко о сервисе">
           <li><strong>2</strong><span>филиала в Самаре</span></li>
           <li><strong>7&nbsp;500</strong><span>наименований запчастей</span></li>
@@ -99,8 +115,11 @@
         </div>
         <div class="about-photo">
           <img src="variant-1/assets/about.webp" alt="" loading="lazy" decoding="async">
+          <a class="v1-photo-open" href="variant-1/assets/about.webp">Рассмотреть фото <span aria-hidden="true">+</span></a>
         </div>
       </section>
+
+      <dialog class="v1-photo-dialog" aria-labelledby="v1-photo-title"><div><h2 id="v1-photo-title">О сервисе</h2><form method="dialog"><button type="submit" aria-label="Закрыть фото">×</button></form><img alt="Иллюстрация к разделу об автосервисе"></div></dialog>
 
       <section class="services frame" id="services" aria-labelledby="services-heading">
         <div class="section-heading">
@@ -117,6 +136,7 @@
               </svg>
               <h3>Диагностика</h3>
               <p>Проверка ходовой части на вибростенде.</p>
+              <details class="v1-service-more"><summary>Что рассказать мастеру</summary><p>Когда появился симптом: на холодном моторе, после прогрева, на определённой скорости или после недавнего ремонта.</p></details>
             </div>
           </article>
 
@@ -128,6 +148,7 @@
               </svg>
               <h3>Техническое обслуживание</h3>
               <p>Замена масел, фильтров и свечей. Обслуживание кондиционера.</p>
+              <details class="v1-service-more"><summary>Как подготовиться к ТО</summary><p>При записи назовите текущий пробег и что меняли в прошлый раз. Если сохранился заказ-наряд, возьмите его с собой.</p></details>
             </div>
           </article>
 
@@ -139,6 +160,7 @@
               </svg>
               <h3>Ходовая и тормоза</h3>
               <p>Замена амортизаторов, рычагов, тормозных колодок и дисков.</p>
+              <details class="v1-service-more"><summary>Что важно при осмотре</summary><p>Отметьте, появляется ли стук при повороте и меняется ли вибрация при торможении или с ростом скорости.</p></details>
             </div>
           </article>
 
@@ -150,6 +172,7 @@
               </svg>
               <h3>Двигатель и трансмиссия</h3>
               <p>Ремонт двигателя, АКПП и вариатора. Замена ремня ГРМ и сцепления.</p>
+              <details class="v1-service-more"><summary>Что поможет с диагностикой</summary><p>Для двигателя опишите запуск и работу на холостом ходу. Для коробки уточните, на какой передаче заметен рывок.</p></details>
             </div>
           </article>
         </div>
@@ -180,7 +203,8 @@
       <div class="visit-information frame">
         <section class="guidance-block" aria-labelledby="symptoms-heading">
           <h2 id="symptoms-heading">С чем приехать</h2>
-          <dl class="symptom-list">
+          <p class="v1-picker-hint" id="v1-symptom-hint" hidden>Выберите, что заметили</p>
+          <dl class="symptom-list" aria-describedby="v1-symptom-hint">
             <div><dt>Горит <span lang="en">Check Engine</span></dt><dd>Диагностика двигателя</dd></div>
             <div><dt>Стук или вибрация при движении</dt><dd>Осмотр ходовой части</dd></div>
             <div><dt>Рывки при переключении передач</dt><dd>Диагностика трансмиссии</dd></div>
@@ -191,6 +215,7 @@
 
         <section class="guidance-block" aria-labelledby="visit-heading">
           <h2 id="visit-heading">Как проходит визит</h2>
+          <div class="v1-visit-control" aria-label="Этапы визита" hidden><div class="v1-visit-buttons" role="group" aria-label="Выберите этап"></div><span class="v1-visit-progress" aria-hidden="true"></span></div>
           <ol class="visit-steps">
             <li><strong>Запись</strong><span>Сообщите марку, модель, год выпуска и нужную работу. Если есть симптом, опишите, когда он проявляется.</span></li>
             <li><strong>Осмотр</strong><span>Мастер осматривает автомобиль и при необходимости проводит диагностику.</span></li>
@@ -219,6 +244,7 @@
                 <h3>Склад запчастей</h3>
                 <p>7&nbsp;500 наименований. Оригинальные детали и аналоги.</p>
                 <p>Для подбора пригодится VIN.</p>
+                <details class="v1-vin"><summary>Где посмотреть VIN?</summary><p>Проще всего найти его в СТС или ПТС, в строке «Идентификационный номер (VIN)». Подготовьте номер к звонку в отдел запчастей.</p></details>
               </div>
             </li>
           </ul>
@@ -257,13 +283,14 @@
           </div>
         </div>
 
+        <div class="v1-branch-picker" hidden role="group" aria-label="Что вам нужно в филиале"><span>С кем связаться:</span><button type="button" data-purpose="repair" aria-pressed="false">Запись на ремонт</button><button type="button" data-purpose="parts" aria-pressed="false">Подбор запчастей</button></div>
         <div class="branch-grid">
           <article class="branch" id="branch-stara-zagora" tabindex="-1">
             <p class="eyebrow">Филиал № 1</p>
             <h3>Ул. Стара-Загора, 168Б</h3>
             <dl class="branch-contacts">
-              <div><dt>Запись на ремонт · Михаил</dt><dd><a href="tel:+79272616363">+7 927 261-63-63</a></dd></div>
-              <div><dt>Подбор запчастей · Евгений</dt><dd><a href="tel:+79023785533">+7 902 378-55-33</a></dd></div>
+              <div data-contact-kind="repair"><dt>Запись на ремонт · Михаил</dt><dd><a href="tel:+79272616363">+7 927 261-63-63</a></dd></div>
+              <div data-contact-kind="parts"><dt>Подбор запчастей · Евгений</dt><dd><a href="tel:+79023785533">+7 902 378-55-33</a></dd></div>
             </dl>
           </article>
 
@@ -271,8 +298,8 @@
             <p class="eyebrow">Филиал № 2</p>
             <h3>Ташкентский переулок, 68</h3>
             <dl class="branch-contacts">
-              <div><dt>Запись на ремонт · Дмитрий</dt><dd><a href="tel:+79270114411">+7 927 011-44-11</a></dd></div>
-              <div><dt>Подбор запчастей · Роман</dt><dd><a href="tel:+79270116611">+7 927 011-66-11</a></dd></div>
+              <div data-contact-kind="repair"><dt>Запись на ремонт · Дмитрий</dt><dd><a href="tel:+79270114411">+7 927 011-44-11</a></dd></div>
+              <div data-contact-kind="parts"><dt>Подбор запчастей · Роман</dt><dd><a href="tel:+79270116611">+7 927 011-66-11</a></dd></div>
             </dl>
           </article>
         </div>

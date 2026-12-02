@@ -23,4 +23,14 @@
   picker.hidden = false;
   select.addEventListener('change', update);
   window.addEventListener('pageshow', update);
+  for (const link of document.querySelectorAll('[data-pick-branch]')) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const key = link.dataset.pickBranch;
+      if (!keys.includes(key)) return;
+      select.value = key;
+      update();
+    });
+  }
 })();

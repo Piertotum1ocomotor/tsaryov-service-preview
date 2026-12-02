@@ -101,3 +101,22 @@ tabs.forEach((tab, index) => {
 selectService(0);
 servicesContent.classList.add("enhanced");
 tabList.hidden = false;
+
+function openLinkedService(id) {
+  const index = panels.findIndex(panel => panel.id === id);
+  if (index < 0) return false;
+  selectService(index);
+  return true;
+}
+window.addEventListener("hashchange", () => openLinkedService(location.hash.slice(1)));
+if (location.hash) openLinkedService(location.hash.slice(1));
+document.querySelectorAll("[data-match-service]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (openLinkedService(link.hash.slice(1))) {
+      // Focus the selected category after its panel becomes visible, then let the
+      // native fragment navigation scroll to it and preserve Back/Forward.
+      tabs.find(tab => '#' + tab.dataset.panel === link.hash)?.focus({ preventScroll: true });
+    }
+  });
+});

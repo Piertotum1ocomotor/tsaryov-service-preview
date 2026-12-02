@@ -417,3 +417,15 @@ h1 {
 /* All service photos share the same responsive frame, so tabs do not shift layout. */
 .services-art--layered img { position: absolute; inset: 0; }
 .services-art--layered::after { pointer-events: none; }
+
+/* Companion service jump and legible inline interaction feedback. */
+.hero-links { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; }
+.hero-service-link { display:inline-flex; min-height:2.75rem; align-items:center; gap:.5rem; font-weight:700; text-decoration-thickness:1px; text-underline-offset:.23em; }
+.hero-service-link:hover,.hero-service-link:focus-visible { color:var(--red); }
+.symptom-list a[data-match-service] strong::after { content:""; display:inline-block; width:.36em; height:.36em; margin-inline-start:.55em; vertical-align:.14em; border-block-start:1px solid; border-inline-end:1px solid; transform:rotate(45deg); }
+@media (prefers-reduced-motion:no-preference) {
+  .hero-service-link span { transition:transform .2s ease; }
+  .hero-service-link:hover span,.hero-service-link:focus-visible span { transform:translateY(.24rem); }
+  .visit-guide details[open] > p { animation:visit-answer-in .22s ease-out both; }
+  @keyframes visit-answer-in { from { opacity:.4; transform:translateY(-.2rem); } }
+}

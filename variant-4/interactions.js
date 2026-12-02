@@ -23,6 +23,9 @@ const tabs = [...tabList.querySelectorAll("button")];
 const panels = tabs.map((tab) => document.getElementById(tab.dataset.panel));
 const compactCatalog = window.matchMedia("(max-width: 47.5rem)");
 
+let shownService = -1;
+const serviceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
 function selectService(selectedIndex, moveFocus = false) {
   tabs.forEach((tab, index) => {
     const selected = index === selectedIndex;
@@ -31,6 +34,10 @@ function selectService(selectedIndex, moveFocus = false) {
     panels[index].hidden = !selected;
   });
 
+  if (shownService !== -1 && shownService !== selectedIndex && !serviceMotion.matches) {
+    panels[selectedIndex].animate?.([{ opacity:.55, transform:"translateY(4px)" }, { opacity:1, transform:"none" }], { duration:240, easing:"ease-out" });
+  }
+  shownService = selectedIndex;
   if (moveFocus) tabs[selectedIndex].focus();
 }
 
@@ -75,3 +82,23 @@ tabs.forEach((tab, index) => {
 
 selectService(0);
 tabList.hidden = false;
+
+if (navigator.clipboard?.writeText) {
+  document.querySelectorAll(".branch-copy-address").forEach(button => {
+    const address = button.previousElementSibling.textContent.trim();
+    const status = button.nextElementSibling;
+    button.hidden = false;
+    let reset;
+    button.addEventListener("click", async () => {
+      clearTimeout(reset);
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(`Самара, ${address}`);
+        status.textContent = "Адрес скопирован";
+      } catch {
+        status.textContent = "Не удалось скопировать адрес";
+      }
+      reset = setTimeout(() => { status.textContent = ""; }, 3600);
+    });
+  });
+}

@@ -187,4 +187,37 @@
       setLiftLabel();
     });
   }
+
+  document.querySelectorAll('.branch-copy').forEach(button => {
+    const branch = button.closest('article');
+    const status = branch.querySelector('.branch-copy__status');
+    const address = 'Самара, ' + branch.querySelector('h3').textContent.trim();
+    const label = button.textContent;
+    let reset;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+        await navigator.clipboard.writeText(address);
+        branch.querySelector('.branch-copy__manual')?.remove();
+        button.textContent = 'Адрес скопирован';
+        button.dataset.copied = '';
+        status.textContent = 'Адрес скопирован: ' + address;
+      } catch {
+        if (!branch.querySelector('.branch-copy__manual')) {
+          const manual = document.createElement('span');
+          manual.className = 'branch-copy__manual';
+          manual.textContent = address + ' · выделите, чтобы скопировать';
+          status.after(manual);
+        }
+        status.textContent = 'Копирование недоступно. Адрес показан отдельно.';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        button.textContent = label;
+        delete button.dataset.copied;
+      }, 2200);
+    });
+  });
 })();

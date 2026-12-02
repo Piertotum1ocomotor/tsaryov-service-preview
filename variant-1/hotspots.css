@@ -14,3 +14,22 @@
 .v1-hotspot-note a { color:var(--red-dark); font-weight:700; text-underline-offset:.15em; }
 @media(max-width:780px) { .v1-hotspot-note { right:auto; left:0; transform:translateX(-68%); } .v1-hotspot--hood .v1-hotspot-note { transform:translateX(-86%); } }
 @media(prefers-reduced-motion:no-preference) { .v1-hotspot-note:not([hidden]) { animation:v1-note-in .23s ease-out both; } @keyframes v1-note-in { from { opacity:0; } to { opacity:1; } } .v1-hotspot button span { transition:scale .2s,background-color .2s; } .v1-hotspot button:hover span { scale:1.11; } }
+.v1-hotspot--hood { top:33%;left:76%; }
+.v1-hotspot--light { top:49%;left:64%; }
+.v1-hotspot--grille { top:66%;left:87%; }
+.v1-hotspot--rear { top:66%;left:12%; }
+.v1-hotspot--rear .v1-hotspot-note { right:auto;left:calc(100% - 22px);transform:none; }
+.v1-hotspot-hint { position:absolute;left:3%;bottom:-.7rem;font-size:.71rem;font-weight:700;letter-spacing:.015em;color:#404040;background:#ffffffec;border:1px solid #e5e3e3;border-radius:3rem;padding:.22rem .55rem; }
+@media(max-width:780px) {
+  .v1-hotspot--rear .v1-hotspot-note { left:16px; }
+  .v1-hotspot--grille .v1-hotspot-note { transform:translateX(-95%); }
+  .v1-hotspot-hint { left:0;bottom:-.37rem; }
+  .v1-hotspot button span { width:25px;height:25px;font-size:17px; }
+}
+
+.v1-mobile-notes { display:none; }
+@media(max-width:780px) {
+  .v1-mobile-notes:has(.v1-hotspot-note:not([hidden])) { display:block; grid-column:1; grid-row:3; margin:.65rem 0 0; }
+  .v1-mobile-notes .v1-hotspot-note { position:static; width:100%; transform:none; box-shadow:none; }
+  .hero-facts { grid-row:4; }
+}
