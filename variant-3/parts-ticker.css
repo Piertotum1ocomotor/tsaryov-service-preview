@@ -1,0 +1,39 @@
+#parts { padding-bottom:0; }
+#parts > .shell { padding-bottom:clamp(2rem,4.8vw,4rem); }
+.parts-ticker {
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) 3rem; align-items:stretch;
+  background:#141214f5; border-top:1px solid #ff536073; color:#efeced;
+}
+.parts-ticker-viewport { grid-column:1; grid-row:1; min-width:0; overflow:hidden;
+  mask-image:linear-gradient(to right,transparent,#000 2rem,#000 calc(100% - 2rem),transparent); }
+.parts-ticker-track { display:flex; width:max-content; animation:parts-ticker-slide 43s linear infinite; }
+@keyframes parts-ticker-slide { to { transform:translateX(-50%); } }
+.parts-ticker-list { display:flex; flex:none; justify-content:space-around; align-items:center;
+  min-width:100vw; min-height:3rem; list-style:none; margin:0; padding:0; }
+.parts-ticker-list li { display:flex; flex:none; gap:.55rem; align-items:center;
+  padding:.42rem clamp(.7rem,1.45vw,1.45rem); white-space:nowrap; font-size:.81rem; letter-spacing:.02em; font-weight:650; }
+.parts-ticker-list li::after { content:""; width:3px; height:3px; border-radius:50%; background:#8c444d;
+  margin-left:clamp(.55rem,1.1vw,1.1rem); }
+.parts-ticker-list svg { width:1.24rem; height:1.24rem; flex:none; color:var(--red-on-black,#ff5360); }
+.parts-ticker-toggle,.parts-ticker-sr { position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+.parts-ticker-control { grid-column:2; grid-row:1; display:grid;place-items:center; cursor:pointer;
+  min-height:3rem; background:#181518; border-left:1px solid #ffffff26; color:#f4eeee; }
+.parts-ticker-control:hover { color:var(--red-on-black,#ff5360); }
+.parts-ticker-toggle:focus-visible + .parts-ticker-control { outline:2px solid #ff5360;outline-offset:-4px; }
+.parts-ticker-play,.parts-ticker-toggle:checked + .parts-ticker-control .parts-ticker-pause { display:none; }
+.parts-ticker-toggle:checked + .parts-ticker-control .parts-ticker-play { display:block; }
+.parts-ticker-toggle:checked ~ .parts-ticker-viewport .parts-ticker-track,
+.parts-ticker-viewport:hover .parts-ticker-track { animation-play-state:paused; }
+@media (max-width:47.5rem) {
+  #parts > .shell { padding-bottom:clamp(6.4rem,24vw,11.5rem); }
+  #parts { background-position:79% calc(100% - 3rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .parts-ticker { display:block; }
+  .parts-ticker-toggle,.parts-ticker-control,.parts-ticker-list[aria-hidden] { display:none; }
+  .parts-ticker-viewport { mask-image:none; }
+  .parts-ticker-track { width:auto; animation:none; }
+  .parts-ticker-list { min-width:0; max-width:100%; justify-content:flex-start; flex-wrap:wrap; padding:.3rem .45rem; }
+  .parts-ticker-list li { white-space:normal; padding:.32rem .5rem; }
+  .parts-ticker-list li::after { display:none; }
+}

@@ -12,6 +12,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../preview-switcher.css?v=phone">
   <style>#hero-title > span:not(:first-child) { font-size: .88em; }</style>
+  <link rel="stylesheet" href="parts-ticker.css?v=1">
 </head>
 <body id="top">
   <nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=phone" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=phone" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=phone" aria-label="Вариант 3" aria-current="page">3</a></li><li><a href="../variant-4/?v=phone" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=phone" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=phone" aria-label="Вариант 6">6</a></li><li><a href="../variant-7/?v=phone" aria-label="Вариант 7">7</a></li></ul></nav>
@@ -160,6 +161,42 @@
           <p>На работы действует гарантия. Условия уточняйте для выбранной работы.</p>
         </div>
         <a class="button button--outline button--light" href="#branches">Подобрать запчасти</a>
+      </div>
+      <div class="parts-ticker" role="group" aria-label="Виды запчастей">
+        <input type="checkbox" class="parts-ticker-toggle" id="parts-ticker-pause">
+        <label for="parts-ticker-pause" class="parts-ticker-control" title="Пауза бегущей строки">
+          <span class="parts-ticker-sr">Пауза бегущей строки</span>
+          <svg aria-hidden="true" class="parts-ticker-pause" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+          <svg aria-hidden="true" class="parts-ticker-play" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 2.5v11L13 8z"/></svg>
+        </label>
+        <div class="parts-ticker-viewport">
+          <div class="parts-ticker-track">
+          <ul class="parts-ticker-list">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 7v.1M17 12h-.1M12 17v-.1M7 12h.1"/></svg><span>Тормозные диски</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c0-5 3-9 8-9s8 4 8 9l-4 2c0-3-2-5-4-5s-4 2-4 5zM4 16l2-.5m14 .5-2-.5"/></svg><span>Колодки</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="6" ry="2.5"/><path d="M6 6v11c0 3.3 12 3.3 12 0V6M10 10v6m4-6v6"/></svg><span>Масляные фильтры</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m13 4 3-1 3 3-1 3-4 4-3-1-2-3zm-4 5-5 5 6 6 5-5m-9 1 4-4m-2 6 4-4M4 18l-1 3 3-1"/></svg><span>Свечи зажигания</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5-9 9-5-5zm3 0 3-3 2 2-3 3M5 17l-3 3 2 2 3-3m4-9 4 4m-6-2 4 4m-6-2 4 4"/></svg><span>Амортизаторы</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M12 5.7v.1m4.5 1.7v.1m1.8 4.4v.1m-1.8 4.4v.1M12 18.2v.1m-4.5-1.8v.1m-1.8-4.6v.1m1.8-4.6v.1"/></svg><span>Подшипники</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="8"/><circle cx="12" cy="12" r="3"/><path d="m12 4 0 2m8 6-2 0m-6 8v-2m-8-6h2"/></svg><span>Ремни ГРМ</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 16 5-10 7 5-8 6m-5 0h-.1m13-6h.1M11 6h.1"/><circle cx="5" cy="17" r="2"/><circle cx="11" cy="5" r="2"/><circle cx="19" cy="11" r="2"/></svg><span>Рычаги подвески</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="15" height="12" rx="2"/><path d="M8 9v6m4-6v6m4-6v6"/></svg><span>Воздушные фильтры</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="6" r="3"/><path d="m9 16 6-8"/></svg><span>Стойки стабилизатора</span></li>
+          </ul>
+          <ul class="parts-ticker-list" aria-hidden="true">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 7v.1M17 12h-.1M12 17v-.1M7 12h.1"/></svg><span>Тормозные диски</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c0-5 3-9 8-9s8 4 8 9l-4 2c0-3-2-5-4-5s-4 2-4 5zM4 16l2-.5m14 .5-2-.5"/></svg><span>Колодки</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="6" ry="2.5"/><path d="M6 6v11c0 3.3 12 3.3 12 0V6M10 10v6m4-6v6"/></svg><span>Масляные фильтры</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m13 4 3-1 3 3-1 3-4 4-3-1-2-3zm-4 5-5 5 6 6 5-5m-9 1 4-4m-2 6 4-4M4 18l-1 3 3-1"/></svg><span>Свечи зажигания</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5-9 9-5-5zm3 0 3-3 2 2-3 3M5 17l-3 3 2 2 3-3m4-9 4 4m-6-2 4 4m-6-2 4 4"/></svg><span>Амортизаторы</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M12 5.7v.1m4.5 1.7v.1m1.8 4.4v.1m-1.8 4.4v.1M12 18.2v.1m-4.5-1.8v.1m-1.8-4.6v.1m1.8-4.6v.1"/></svg><span>Подшипники</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="8"/><circle cx="12" cy="12" r="3"/><path d="m12 4 0 2m8 6-2 0m-6 8v-2m-8-6h2"/></svg><span>Ремни ГРМ</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 16 5-10 7 5-8 6m-5 0h-.1m13-6h.1M11 6h.1"/><circle cx="5" cy="17" r="2"/><circle cx="11" cy="5" r="2"/><circle cx="19" cy="11" r="2"/></svg><span>Рычаги подвески</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="15" height="12" rx="2"/><path d="M8 9v6m4-6v6m4-6v6"/></svg><span>Воздушные фильтры</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="6" r="3"/><path d="m9 16 6-8"/></svg><span>Стойки стабилизатора</span></li>
+          </ul>
+          </div>
+        </div>
       </div>
     </section>
 
