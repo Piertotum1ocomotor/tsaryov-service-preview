@@ -1,0 +1,30 @@
+/* Short, silent clips. Poster is always present, including without JavaScript. */
+.workshop-reel{--reel-ink:#211e20;--reel-soft:#5a5154;--reel-paper:#f2f0f0;--reel-accent:#b31324;--reel-rule:#ded8da;color:var(--reel-ink);min-width:0;background:var(--reel-paper);padding-block:clamp(1.25rem,4.5vw,3.8rem)}
+.workshop-reel__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(.75rem,4vw,3rem);min-width:0}
+.workshop-reel__intro h2{font-size:clamp(1.5rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.045em;margin:.35rem 0}
+.workshop-reel__intro>p:last-child{font-size:.92rem;color:var(--reel-soft);margin:.7rem 0 0}
+.workshop-reel__kicker{font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--reel-accent);margin:0}
+.workshop-reel__grid{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:.8rem;min-width:0}
+.workshop-clip{margin:0;width:min(100%,15.5rem);min-width:0}
+.workshop-clip__media{width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;background:#282427;border:1px solid var(--reel-rule);border-radius:4px}
+.workshop-clip__media img,.workshop-clip__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--clip-position,center);display:block}
+.workshop-clip__media video{opacity:0;pointer-events:none}
+.workshop-clip__media video[data-ready]{opacity:1}
+.workshop-clip figcaption{font-size:.83rem;font-weight:650;line-height:1.28;color:var(--reel-ink);padding-top:.5rem}
+.workshop-reel--graphite{--reel-paper:#e8e7e6;border-block:1px solid #d4d3d2}
+.workshop-reel--graphite .workshop-reel__inner{width:min(91%,61rem)}
+.workshop-reel--studio{--reel-ink:#f9f0ea;--reel-soft:#d1c4bf;--reel-paper:#141215;--reel-accent:#ff9f8b;--reel-rule:#6d5250;border-block:1px solid #504043}
+.workshop-reel--studio .workshop-reel__inner{max-width:74rem;margin-inline:auto}
+.workshop-reel--studio .workshop-reel__intro h2{font-size:clamp(2rem,5vw,4.5rem)}
+.workshop-reel--studio .workshop-clip{width:min(100%,18rem)}
+.workshop-reel--pair{--reel-paper:#f1f2f2;margin:1.2rem 0 1.55rem;padding:clamp(.85rem,2.6vw,1.8rem);border:1px solid #dfe2e3;border-top:3px solid var(--reel-accent)}
+.workshop-reel--pair .workshop-reel__inner{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.workshop-reel--pair .workshop-clip{width:100%;max-width:14rem}
+.workshop-reel--pair .workshop-reel__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.45rem,1.7vw,1.1rem)}
+.workshop-reel--pair .workshop-reel__intro h2{font-size:clamp(1.4rem,3.3vw,2.25rem)}
+@media(max-width:42rem){
+  .workshop-reel__inner,.workshop-reel--pair .workshop-reel__inner{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .workshop-clip{width:min(100%,17rem)}
+  .workshop-reel--pair .workshop-clip figcaption{font-size:.76rem}
+}
+@media(prefers-reduced-motion:no-preference){.workshop-clip__media video{transition:opacity .24s ease}}

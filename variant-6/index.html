@@ -13,9 +13,11 @@
 <script src="interactions.js?v=shows" defer></script>
   <link rel="stylesheet" href="service-demo.css?v=1">
   <script defer src="service-demo.js?v=1"></script>
+  <link rel="stylesheet" href="../media/workshop/reel.css?v=1">
+  <script defer src="../media/workshop/reel.js?v=1"></script>
 </head>
 <body>
-<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=workshop" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=workshop" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=workshop" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=workshop" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=workshop" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=workshop" aria-label="Вариант 6" aria-current="page">6</a></li><li><a href="../variant-7/?v=workshop" aria-label="Вариант 7">7</a></li></ul></nav>
+<nav id="demo-switcher" aria-label="Варианты дизайна"><span class="demo-label">Варианты</span><ul><li><a href="../variant-1/?v=footage" aria-label="Вариант 1">1</a></li><li><a href="../variant-2/?v=footage" aria-label="Вариант 2">2</a></li><li><a href="../variant-3/?v=footage" aria-label="Вариант 3">3</a></li><li><a href="../variant-4/?v=footage" aria-label="Вариант 4">4</a></li><li><a href="../variant-5/?v=footage" aria-label="Вариант 5">5</a></li><li><a href="../variant-6/?v=footage" aria-label="Вариант 6" aria-current="page">6</a></li><li><a href="../variant-7/?v=footage" aria-label="Вариант 7">7</a></li></ul></nav>
 <a class="skip" href="#main">К содержанию</a>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-diag" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v6H8zm2 10h4m-2-2v4"/></symbol>
@@ -208,6 +210,22 @@
 </section>
     <p class="service-demo__note">На рисунках показан общий принцип. Порядок проверки зависит от автомобиля и используемого оборудования.</p>
   </section>
+<section class="workshop-reel workshop-reel--pair" id="workshop-footage" aria-labelledby="workshop-footage-title">
+  <div class="workshop-reel__inner ">
+    <div class="workshop-reel__intro"><p class="workshop-reel__kicker">Видео из сервиса</p><h2 id="workshop-footage-title">Подъёмник и стенд в работе</h2><p>Кадры из автосервиса.</p></div>
+    <div class="workshop-reel__grid">
+      <figure class="workshop-clip"><div class="workshop-clip__media" style="--clip-position:50% 46%">
+        <img loading="lazy" decoding="async" src="../media/workshop/workshop-lift.jpg" width="360" height="640" alt="Мастер рядом с поднятым автомобилем">
+        <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" data-src="../media/workshop/workshop-lift.mp4"></video>
+      </div><figcaption>Автомобиль на подъёмнике</figcaption></figure>
+      <figure class="workshop-clip"><div class="workshop-clip__media" style="--clip-position:50% 53%">
+        <img loading="lazy" decoding="async" src="../media/workshop/stand.jpg" width="360" height="403" alt="Колесо красного автомобиля на испытательной площадке">
+        <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" data-src="../media/workshop/stand.mp4"></video>
+      </div><figcaption>Колесо на площадке стенда</figcaption></figure>
+    </div>
+  </div>
+</section>
+
   <aside id="engine" class="engine"><strong>Двигатель</strong><span>Диагностика неисправностей и ремонт. Объём работ и стоимость согласовываем после осмотра.</span><a href="#branches">Выбрать филиал</a></aside>
 </section>
 
